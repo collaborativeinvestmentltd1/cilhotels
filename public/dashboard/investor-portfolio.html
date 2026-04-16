@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio – Investor Dashboard | CIL Hotel</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #1e293b; line-height: 1.6; background: #f8fafc; }
+        
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background: white; border-right: 1px solid #e2e8f0; position: fixed; height: 100vh; overflow-y: auto; padding: 2rem 0; z-index: 100; }
+        .sidebar-header { padding: 0 1.5rem 1.5rem; border-bottom: 1px solid #e2e8f0; margin-bottom: 1.5rem; }
+        .sidebar-header .logo { display: flex; align-items: center; gap: 0.75rem; }
+        .sidebar-header .logo-img { width: 40px; height: 40px; object-fit: contain; }
+        .sidebar-header .logo-text { font-size: 1.2rem; font-weight: 700; color: #7C2D2D; }
+        .user-info { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+        .user-avatar { width: 50px; height: 50px; background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; margin-bottom: 0.75rem; }
+        .user-name { font-weight: 700; color: #0f2b5e; margin-bottom: 0.25rem; }
+        .user-email { font-size: 0.75rem; color: #64748b; }
+        
+        .sidebar-menu { list-style: none; padding: 0 1rem; }
+        .sidebar-menu li { margin-bottom: 0.25rem; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; color: #475569; text-decoration: none; border-radius: 12px; transition: all 0.3s; }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: #fef3c7; color: #7C2D2D; }
+        .sidebar-menu a i { width: 20px; }
+        
+        .main-content { flex: 1; margin-left: 280px; padding: 2rem; }
+        .page-header { margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .page-header h1 { font-size: 1.8rem; color: #0f2b5e; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        .stat-card { background: white; padding: 1.5rem; border-radius: 16px; border: 1px solid #e2e8f0; }
+        .stat-card h3 { font-size: 0.85rem; color: #64748b; margin-bottom: 0.5rem; }
+        .stat-number { font-size: 1.8rem; font-weight: 800; color: #7C2D2D; }
+        
+        .card { background: white; border-radius: 16px; border: 1px solid #e2e8f0; overflow: hidden; margin-bottom: 2rem; }
+        .card-header { padding: 1.5rem; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; }
+        .card-header h3 { color: #0f2b5e; font-size: 1.1rem; }
+        .card-body { padding: 1.5rem; }
+        .chart-container { height: 300px; }
+        
+        .investment-item { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid #e2e8f0; }
+        .investment-item:last-child { border-bottom: none; }
+        .investment-name { font-weight: 600; color: #0f2b5e; }
+        .investment-return { color: #10b981; font-weight: 700; }
+        .btn { padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; text-decoration: none; transition: all 0.3s; display: inline-block; }
+        .btn-outline { border: 1px solid #7C2D2D; color: #7C2D2D; background: transparent; }
+        .btn-outline:hover { background: #7C2D2D; color: white; }
+        
+        @media (max-width: 1024px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .sidebar { display: none; } .main-content { margin-left: 0; } .stats-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo"><img src="../public/Images/logo.jpg" alt="CIL Hotel" class="logo-img"><span class="logo-text">CIL Hotel</span></div>
+                <div class="user-info"><div class="user-avatar"><i class="fas fa-chart-line"></i></div><div class="user-name" id="userName">Adebayo Ogunlesi</div><div class="user-email" id="userEmail">investor@example.com</div></div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="investor-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="investor-portfolio.html" class="active"><i class="fas fa-chart-pie"></i> Portfolio</a></li>
+                <li><a href="investor-opportunities.html"><i class="fas fa-building"></i> Opportunities</a></li>
+                <li><a href="investor-transactions.html"><i class="fas fa-credit-card"></i> Transactions</a></li>
+                <li><a href="investor-deposit-withdrawal.html"><i class="fas fa-exchange-alt"></i> Deposit/Withdraw</a></li>
+                <li><a href="investor-bank-details.html"><i class="fas fa-university"></i> Bank Details</a></li>
+                <li><a href="investor-hotels4sale.html"><i class="fas fa-hotel"></i> Hotels For Sale</a></li>
+                <li><a href="../index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+        
+        <main class="main-content">
+            <div class="page-header"><h1>My Investment Portfolio</h1><a href="investor-opportunities.html" class="btn btn-outline"><i class="fas fa-plus"></i> New Investment</a></div>
+            
+            <div class="stats-grid">
+                <div class="stat-card"><h3>Total Invested</h3><div class="stat-number" id="totalInvested">₦25.0M</div></div>
+                <div class="stat-card"><h3>Current Value</h3><div class="stat-number" id="currentValue">₦32.5M</div></div>
+                <div class="stat-card"><h3>Total Returns</h3><div class="stat-number" id="totalReturns">₦7.5M</div></div>
+                <div class="stat-card"><h3>Overall ROI</h3><div class="stat-number" id="overallROI">+30%</div></div>
+            </div>
+            
+            <div class="card"><div class="card-header"><h3>Portfolio Performance Chart</h3></div><div class="card-body"><div class="chart-container"><canvas id="portfolioChart"></canvas></div></div></div>
+            
+            <div class="card"><div class="card-header"><h3>Active Investments</h3><a href="#" style="color: #7C2D2D;">Export Report</a></div><div class="card-body" id="investmentsList"></div></div>
+        </main>
+    </div>
+    
+    <script>
+        let portfolio = {
+            totalInvested: 25000000,
+            currentValue: 32500000,
+            totalReturns: 7500000,
+            investments: [
+                { id: 1, name: "The Victoria Hotel", type: "Hotel Turnaround", invested: 10000000, currentValue: 13500000, return: 35, date: "2024-06-15", expectedExit: "2027-06-15" },
+                { id: 2, name: "Ikeja Grand Hotel", type: "Renovation Project", invested: 8000000, currentValue: 10240000, return: 28, date: "2024-09-10", expectedExit: "2027-09-10" },
+                { id: 3, name: "Lekki Beach Resort", type: "Expansion", invested: 7000000, currentValue: 8540000, return: 22, date: "2025-01-20", expectedExit: "2028-01-20" }
+            ]
+        };
+        
+        function formatMoney(amount) { return `₦${amount.toLocaleString()}`; }
+        
+        function updatePortfolio() {
+            document.getElementById('totalInvested').textContent = formatMoney(portfolio.totalInvested);
+            document.getElementById('currentValue').textContent = formatMoney(portfolio.currentValue);
+            document.getElementById('totalReturns').textContent = formatMoney(portfolio.totalReturns);
+            const roi = ((portfolio.currentValue - portfolio.totalInvested) / portfolio.totalInvested * 100).toFixed(1);
+            document.getElementById('overallROI').textContent = `+${roi}%`;
+            
+            document.getElementById('investmentsList').innerHTML = portfolio.investments.map(inv => `
+                <div class="investment-item">
+                    <div><div class="investment-name">${inv.name}</div><div style="font-size:0.75rem; color:#64748b;">Type: ${inv.type} | Invested: ${formatMoney(inv.invested)} | Date: ${inv.date}</div></div>
+                    <div style="text-align: right;"><div class="investment-return">+${inv.return}%</div><div style="font-size:0.7rem; color:#64748b;">Current: ${formatMoney(inv.currentValue)}</div></div>
+                </div>
+            `).join('');
+        }
+        
+        new Chart(document.getElementById('portfolioChart'), {
+            type: 'line',
+            data: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], datasets: [{ label: 'Portfolio Value (₦M)', data: [22, 24, 26, 28, 30, 32.5], borderColor: '#7C2D2D', backgroundColor: 'rgba(124, 45, 45, 0.1)', tension: 0.4, fill: true }] },
+            options: { responsive: true, maintainAspectRatio: true }
+        });
+        
+        function loadUserData() {
+            const user = JSON.parse(localStorage.getItem('cil_user') || '{}');
+            if (user.firstName) document.getElementById('userName').textContent = `${user.firstName} ${user.lastName || ''}`;
+        }
+        loadUserData();
+        updatePortfolio();
+    </script>
+</body>
+</html>

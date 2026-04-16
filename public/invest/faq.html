@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment FAQ – CIL Hotel Turnaround Services</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.5rem;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #7C2D2D;
+            display: block;
+            letter-spacing: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+        
+        .nav-links > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover,
+        .nav-links > a.active {
+            color: #7C2D2D;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #7C2D2D;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #7C2D2D;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #6B2626 0%, #8A4133 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 45, 45, 0.2);
+        }
+        
+        .btn-outline {
+            border: 2px solid #7C2D2D;
+            color: #7C2D2D;
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: #7C2D2D;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-gold {
+            background: #D4AF37;
+            color: #1e293b;
+        }
+        
+        .btn-gold:hover {
+            background: #c4a12e;
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7C2D2D;
+        }
+        
+        /* Page Hero */
+        .faq-hero {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .faq-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .faq-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* FAQ Categories */
+        .faq-categories {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .faq-cat {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .faq-cat:hover {
+            border-color: #7C2D2D;
+            color: #7C2D2D;
+        }
+        
+        .faq-cat.active {
+            background: #7C2D2D;
+            color: white;
+            border-color: #7C2D2D;
+        }
+        
+        /* FAQ Accordion */
+        .faq-container {
+            background: white;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+        
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        
+        .faq-question {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .faq-question:hover {
+            background: #f8fafc;
+        }
+        
+        .faq-question h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .faq-question i {
+            color: #7C2D2D;
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: #475569;
+            line-height: 1.7;
+        }
+        
+        .faq-item.open .faq-answer {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+        
+        .faq-item.open .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            padding: 4rem 0;
+            text-align: center;
+            color: white;
+            border-radius: 24px;
+            margin-bottom: 4rem;
+        }
+        
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0b1f3a;
+            color: #94a3b8;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #D4AF37;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #D4AF37;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e3a5f;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .faq-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .faq-categories {
+                gap: 0.5rem;
+            }
+            
+            .faq-cat {
+                padding: 0.4rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../public/Images/logo.jpg" alt="CIL Hotel Turnaround Services" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL Hotel</span>
+                        <span class="logo-sub">Turnaround Services</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../services.html">Services</a>
+                
+                <!-- Hotels Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Hotels <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../hotel-management/apply.html">Apply For Management</a>
+                        <a href="../for-sale/index.html">Sell Your Hotel</a>
+                        <a href="../find-hotels.html">Find Nearby Hotels</a>
+                    </div>
+                </div>
+                
+                <!-- Invest Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Invest <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="index.html">Opportunities</a>
+                        <a href="prospectus.html">Prospectus</a>
+                        <a href="faq.html" class="active">FAQ</a>
+                    </div>
+                </div>
+                
+                <a href="../workforce/index.html">Workforce</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../contact.html">Contact</a>
+                
+                <!-- Portal Dropdown -->
+                <div class="dropdown">
+                    <a href="#"><i class="fas fa-user-circle"></i> Portal <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../portal/register.html"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="../portal/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- FAQ HERO -->
+<section class="faq-hero">
+    <div class="container">
+        <h1>Investment FAQ</h1>
+        <p>Find answers to common questions about investing in CIL Hotel Turnaround Services.</p>
+    </div>
+</section>
+
+<!-- FAQ CATEGORIES -->
+<div class="container">
+    <div class="faq-categories">
+        <button class="faq-cat active" onclick="filterFaqs('all')">All Questions</button>
+        <button class="faq-cat" onclick="filterFaqs('investment')">Investment Basics</button>
+        <button class="faq-cat" onclick="filterFaqs('returns')">Returns & Payouts</button>
+        <button class="faq-cat" onclick="filterFaqs('process')">Investment Process</button>
+        <button class="faq-cat" onclick="filterFaqs('risks')">Risks & Mitigation</button>
+        <button class="faq-cat" onclick="filterFaqs('tax')">Tax & Legal</button>
+    </div>
+</div>
+
+<!-- FAQ ACCORDION -->
+<div class="container">
+    <div class="faq-container" id="faqContainer">
+        <!-- Investment Basics Category -->
+        <div class="faq-item" data-category="investment">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>What is CIL Hotel Turnaround Services?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>CIL Hotel Turnaround Services is a division of Collaborative Investment Ltd (CIL) that specializes in acquiring underperforming hotels, renovating them, implementing professional management systems, and restoring them to profitability. We offer investment opportunities to accredited investors seeking exposure to Nigeria's hospitality sector.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="investment">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>What is the minimum investment amount?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>The minimum investment is ₦5,000,000 for our Single Asset investment option. For the Portfolio Fund, the minimum is ₦10,000,000. Joint Venture opportunities require a minimum of ₦50,000,000.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="investment">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>What types of hotels do you invest in?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>We focus on boutique hotels, business hotels, lifestyle hotels, and serviced apartments typically with 10-50 rooms. We target properties in prime locations with good bones but operational challenges that can be corrected through our turnaround model.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="investment">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>How many hotels has CIL turned around?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>CIL has successfully turned around over 15 hotels across Lagos, Abuja, and Port Harcourt. Our portfolio includes properties like The Victoria Hotel, Ikeja Grand Hotel, and Lekki Beach Resort.</p>
+            </div>
+        </div>
+        
+        <!-- Returns & Payouts Category -->
+        <div class="faq-item" data-category="returns">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>What returns can I expect?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Target annual returns range from 20-30% depending on the investment option. Single Asset investments target 20-25% IRR, Portfolio Fund targets 18-22% IRR, and Joint Venture opportunities target 25-30% IRR. Past performance is not a guarantee of future results.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="returns">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>How often are distributions paid?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Distributions are paid quarterly from stabilized properties. During the renovation phase (typically 6-12 months), distributions may be deferred or reinvested. You'll receive detailed quarterly reports on property performance.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="returns">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>What is the investment term?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>The typical investment term is 3-5 years. After stabilization, we may hold properties for ongoing cash flow or exit at a premium valuation. Investors are typically offered liquidity options at the exit point.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="returns">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>Can I exit early?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Early exits are subject to availability of a buyer for your investment units. The Portfolio Fund offers quarterly redemptions subject to notice periods. For Single Asset investments, early exit may be possible with a 5-10% early redemption fee.</p>
+            </div>
+        </div>
+        
+        <!-- Investment Process Category -->
+        <div class="faq-item" data-category="process">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>How do I become an investor?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>The process is simple: (1) Complete the investor inquiry form on our Opportunities page, (2) Schedule a consultation with our investment team, (3) Review and sign the Subscription Agreement, (4) Transfer funds to the designated escrow account, and (5) Receive quarterly reports and distributions.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="process">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>What documents do I need to invest?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>You'll need to provide a valid government-issued ID (passport, driver's license, or national ID), proof of address (utility bill or bank statement), and for corporate investors, company registration documents. Accredited investors may also need to provide proof of net worth or income.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="process">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>Can foreign nationals invest?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Yes, foreign nationals can invest. Please contact our investment team for specific requirements regarding cross-border investments and currency considerations.</p>
+            </div>
+        </div>
+        
+        <!-- Risks & Mitigation Category -->
+        <div class="faq-item" data-category="risks">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>What are the main risks?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Key risks include market fluctuations, renovation delays, operational challenges, and economic downturns. We mitigate these through thorough due diligence, experienced management teams, conservative financial modeling, and diversification across properties and locations.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="risks">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>What happens if a hotel underperforms?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Our team monitors performance daily and implements corrective measures promptly. If a property underperforms, we have contingency plans including operational adjustments, marketing interventions, and potential refinancing. We maintain strong cash reserves to weather unexpected challenges.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="risks">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>How is my capital protected?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Your investment is backed by tangible real estate assets. Funds are held in segregated accounts with reputable banks. Properties are insured against physical damage. We maintain conservative loan-to-value ratios and avoid excessive leverage.</p>
+            </div>
+        </div>
+        
+        <!-- Tax & Legal Category -->
+        <div class="faq-item" data-category="tax">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>How are returns taxed?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Distributions are subject to applicable withholding taxes. Nigerian residents are subject to 10% withholding tax on investment income. We recommend consulting with your tax advisor for personalized advice based on your tax situation.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="tax">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>Are investments SEC registered?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>CIL operates as a private investment company. Our offerings are made to accredited investors and may be exempt from certain SEC registration requirements. We comply with all applicable Nigerian securities laws and regulations.</p>
+            </div>
+        </div>
+        
+        <div class="faq-item" data-category="tax">
+            <div class="faq-question" onclick="toggleFaq(this)">
+                <h3>What legal documents will I receive?</h3>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <div class="faq-answer">
+                <p>Investors receive a comprehensive subscription package including: Subscription Agreement, Private Placement Memorandum (PPM), Operating Agreement, and quarterly financial statements. All documents are reviewed by our legal counsel.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA SECTION -->
+<div class="container">
+    <div class="cta-section">
+        <h2>Still Have Questions?</h2>
+        <p>Our investment team is ready to discuss your goals and answer any questions you may have.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="index.html#investor-form" class="btn btn-outline" style="border-color: white; color: white;">Request Information</a>
+            <a href="../contact.html" class="btn btn-primary" style="background: #D4AF37; color: #1e293b;">Contact Investment Team</a>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Hotel Turnaround Services</h3>
+                <p>A Division of Collaborative Investment Ltd. We revive underperforming hotels and restore them to profitability.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../services.html">Services</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                    <li><a href="../blog.html">Blog</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Hotel Owners</h4>
+                <ul>
+                    <li><a href="../hotel-management/apply.html">Apply for Management</a></li>
+                    <li><a href="../workforce/index.html">Hire Staff</a></li>
+                    <li><a href="../for-sale/index.html">Sell Your Hotel</a></li>
+                    <li><a href="../find-hotels.html">Find Hotels</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Investors</h4>
+                <ul>
+                    <li><a href="index.html">Current Opportunities</a></li>
+                    <li><a href="prospectus.html">Prospectus</a></li>
+                    <li><a href="../for-sale/index.html">Buy A Hotel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Travelers</h4>
+                <ul>
+                    <li><a href="../find-hotels.html">Find Hotels</a></li>
+                    <li><a href="../find-hotels.html">Nearby Search</a></li>
+                    <li><a href="../certified-hotels.html">CIL Certified Hotels</a></li>
+                    <li><a href="../blog.html">Travel Guide</a></li>
+                </ul>
+                <h4 style="margin-top: 1rem;">Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> 0800 CIL HOTEL</li>
+                    <li><i class="fas fa-envelope"></i> hotels@cilholding.ng</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Hotel Turnaround Services — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="../legal/privacy.html">Privacy Policy</a> | <a href="../legal/terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+    
+    function toggleFaq(element) {
+        const faqItem = element.closest('.faq-item');
+        faqItem.classList.toggle('open');
+    }
+    
+    function filterFaqs(category) {
+        // Update active tab
+        document.querySelectorAll('.faq-cat').forEach(cat => {
+            cat.classList.remove('active');
+            if (cat.textContent.toLowerCase().includes(category) || (category === 'all' && cat.textContent === 'All Questions')) {
+                cat.classList.add('active');
+            }
+        });
+        
+        const faqs = document.querySelectorAll('.faq-item');
+        faqs.forEach(faq => {
+            const faqCategory = faq.dataset.category;
+            if (category === 'all' || faqCategory === category) {
+                faq.style.display = '';
+            } else {
+                faq.style.display = 'none';
+            }
+        });
+    }
+</script>
+</body>
+</html>

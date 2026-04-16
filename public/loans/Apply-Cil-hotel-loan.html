@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIL Hotel Loan – Coming Soon | Hotel Financing Solution</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.75rem;
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #7C2D2D;
+        }
+        
+        .logo-sub {
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: #7C2D2D;
+            display: block;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links > a:hover,
+        .nav-links > a.active {
+            color: #7C2D2D;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.95rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.75rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #7C2D2D;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 240px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 100;
+            margin-top: 0.75rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #7C2D2D;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.75rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #6B2626 0%, #8A4133 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 45, 45, 0.25);
+        }
+        
+        .btn-outline {
+            border: 2px solid #7C2D2D;
+            color: #7C2D2D;
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: #7C2D2D;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-gold {
+            background: #D4AF37;
+            color: #1e293b;
+        }
+        
+        .btn-gold:hover {
+            background: #c4a12e;
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7C2D2D;
+        }
+        
+        /* Coming Soon Hero */
+        .loan-hero {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loan-hero::before {
+            content: '💰';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            font-size: 20rem;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .coming-soon-badge {
+            display: inline-block;
+            background: #D4AF37;
+            color: #1e293b;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .loan-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .loan-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        .launch-timer {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .timer-box {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            min-width: 80px;
+        }
+        
+        .timer-number {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        
+        .timer-label {
+            font-size: 0.7rem;
+            opacity: 0.8;
+        }
+        
+        /* How It Works Section */
+        .how-it-works {
+            padding: 5rem 0;
+            background: #f8fafc;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #7C2D2D;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .step-card {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(124, 45, 45, 0.1);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+        
+        .step-card h3 {
+            font-size: 1.2rem;
+            color: #7C2D2D;
+            margin-bottom: 0.5rem;
+        }
+        
+        .step-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* Benefits Section */
+        .benefits-section {
+            padding: 5rem 0;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .benefit-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .benefit-icon {
+            width: 80px;
+            height: 80px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: #7C2D2D;
+            font-size: 2rem;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.2rem;
+            color: #7C2D2D;
+            margin-bottom: 0.75rem;
+        }
+        
+        .benefit-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* Interest Form Section */
+        .interest-section {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+        }
+        
+        .interest-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid #fed7aa;
+        }
+        
+        .interest-container h2 {
+            color: #b45309;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .interest-container p {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.85rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #7C2D2D;
+            box-shadow: 0 0 0 3px rgba(124, 45, 45, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            background: #b45309;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+        
+        .btn-submit:hover {
+            background: #9b3a07;
+            transform: translateY(-2px);
+        }
+        
+        .success-message {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            background: #d1fae5;
+            border-radius: 12px;
+            color: #065f46;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 5rem 0;
+            background: #f8fafc;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .faq-item h4 {
+            color: #7C2D2D;
+            margin-bottom: 0.75rem;
+            font-size: 1rem;
+        }
+        
+        .faq-item p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0b1f3a;
+            color: #94a3b8;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #D4AF37;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #D4AF37;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e3a5f;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .steps-grid,
+            .benefits-grid,
+            .faq-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .loan-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .steps-grid,
+            .benefits-grid,
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer-box {
+                min-width: 60px;
+                padding: 0.75rem 1rem;
+            }
+            
+            .timer-number {
+                font-size: 1.5rem;
+            }
+        }
+        
+        .coming-soon-tag {
+            display: inline-block;
+            background: #fef3c7;
+            color: #b45309;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../public/Images/logo.jpg" alt="CIL Hotel Turnaround Services" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL Hotel</span>
+                        <span class="logo-sub">Turnaround Services</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../services.html">Services</a>
+                
+                <!-- Hotels Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Hotels <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../hotel-management/apply.html">Apply For Management</a>
+                        <a href="../for-sale/index.html">Sell Your Hotel</a>
+                        <a href="../find-hotels.html">Find Nearby Hotels</a>
+                        <a href="Apply-Cil-hotel-loan.html" class="active">Apply for CIL Hotel Loan <span class="coming-soon-tag">Coming Soon</span></a>
+                    </div>
+                </div>
+                
+                <!-- Invest Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Invest <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../invest/index.html">Opportunities</a>
+                        <a href="../invest/prospectus.html">Prospectus</a>
+                        <a href="../invest/faq.html">FAQ</a>
+                    </div>
+                </div>
+                
+                <a href="../workforce/index.html">Workforce</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../contact.html">Contact</a>
+                
+                <!-- Portal Dropdown -->
+                <div class="dropdown">
+                    <a href="#"><i class="fas fa-user-circle"></i> Portal <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../portal/register.html"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="../portal/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="loan-hero">
+    <div class="container">
+        <div class="coming-soon-badge">
+            <i class="fas fa-hourglass-half"></i> Coming Soon - Q2 2027
+        </div>
+        <h1>CIL Hotel Loan Program</h1>
+        <p>Revolutionary financing solution for hotel owners. Get the funds you need, with professional management included.</p>
+        <div class="launch-timer">
+            <div class="timer-box">
+                <div class="timer-number" id="days">00</div>
+                <div class="timer-label">Days</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-number" id="hours">00</div>
+                <div class="timer-label">Hours</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-number" id="minutes">00</div>
+                <div class="timer-label">Minutes</div>
+            </div>
+            <div class="timer-box">
+                <div class="timer-number" id="seconds">00</div>
+                <div class="timer-label">Seconds</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS SECTION -->
+<section class="how-it-works">
+    <div class="container">
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <p>A simple, transparent process designed to help you succeed.</p>
+        </div>
+        
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Apply & Assessment</h3>
+                <p>Submit your application. CIL conducts thorough inspection and financial assessment of your hotel.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>Agreement & Disbursement</h3>
+                <p>Sign the loan agreement. Funds are disbursed for renovation and operational needs.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>CIL Takes Over Management</h3>
+                <p>CIL manages your hotel professionally to maximize revenue and ensure loan repayment.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">4</div>
+                <h3>Loan Repaid & Freedom</h3>
+                <p>Loan repaid from hotel revenue. You own a debt-free, profitable hotel. Choose to continue with CIL or manage independently.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- BENEFITS SECTION -->
+<section class="benefits-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Why Choose CIL Hotel Loan?</h2>
+            <p>More than just a loan — a complete turnaround solution.</p>
+        </div>
+        
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>No Upfront Payment</h3>
+                <p>Loan covers all renovation and operational costs. You don't pay a dime out of pocket.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                <h3>Repayment from Revenue</h3>
+                <p>Loan is repaid directly from hotel earnings. No personal financial strain.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-user-tie"></i></div>
+                <h3>Professional Management</h3>
+                <p>CIL's expert team runs your hotel, maximizing profits during the repayment period.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                <h3>Debt-Free Ownership</h3>
+                <p>After full repayment, you own a profitable, debt-free hotel with increased value.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-handshake"></i></div>
+                <h3>Flexible Exit Options</h3>
+                <p>Choose to continue CIL management or take over independently after repayment.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon"><i class="fas fa-chart-simple"></i></div>
+                <h3>Increased Property Value</h3>
+                <p>Professional renovation and management significantly boost your hotel's market value.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INTEREST FORM SECTION -->
+<section class="interest-section">
+    <div class="container">
+        <div class="interest-container">
+            <h2><i class="fas fa-envelope"></i> Be the First to Know</h2>
+            <p>This service is launching soon. Leave your details and we'll notify you when CIL Hotel Loans become available.</p>
+            
+            <form id="interestForm" onsubmit="submitInterest(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" class="form-control" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Hotel Name *</label>
+                        <input type="text" class="form-control" id="hotelName" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Email Address *</label>
+                        <input type="email" class="form-control" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Hotel Location *</label>
+                        <input type="text" class="form-control" id="hotelLocation" placeholder="City, State" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Number of Rooms</label>
+                        <input type="number" class="form-control" id="roomCount" placeholder="e.g., 25">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Estimated Loan Amount Needed (₦)</label>
+                    <select class="form-control" id="loanAmount">
+                        <option value="">Select range</option>
+                        <option value="5-10M">₦5,000,000 - ₦10,000,000</option>
+                        <option value="10-25M">₦10,000,000 - ₦25,000,000</option>
+                        <option value="25-50M">₦25,000,000 - ₦50,000,000</option>
+                        <option value="50-100M">₦50,000,000 - ₦100,000,000</option>
+                        <option value="100M+">Over ₦100,000,000</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">What challenges is your hotel facing?</label>
+                    <textarea class="form-control" rows="3" placeholder="e.g., low occupancy, deferred maintenance, operational issues..." id="challenges"></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit"><i class="fas fa-bell"></i> Notify Me When Available</button>
+            </form>
+            
+            <div id="successMessage" class="success-message">
+                <i class="fas fa-check-circle" style="font-size: 2rem; margin-bottom: 1rem;"></i>
+                <h3>Thank You for Your Interest!</h3>
+                <p>We'll notify you as soon as the CIL Hotel Loan program launches. You'll be among the first to access this exclusive financing solution.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Frequently Asked Questions</h2>
+            <p>Everything you need to know about the CIL Hotel Loan program.</p>
+        </div>
+        
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h4>What types of hotels qualify?</h4>
+                <p>Hotels with 10-100 rooms across Nigeria. Priority given to properties with prime locations and growth potential.</p>
+            </div>
+            <div class="faq-item">
+                <h4>How is the loan amount determined?</h4>
+                <p>Based on property assessment, renovation needs, and projected revenue potential after turnaround.</p>
+            </div>
+            <div class="faq-item">
+                <h4>How long does the management period last?</h4>
+                <p>Typically 12-36 months, depending on loan amount and hotel performance. Loan is repaid from hotel revenue.</p>
+            </div>
+            <div class="faq-item">
+                <h4>What happens if the hotel underperforms?</h4>
+                <p>CIL's expert management ensures optimal performance. If challenges arise, we adjust strategy to protect both parties.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Can I sell my hotel during the management period?</h4>
+                <p>Yes, but the loan must be settled from the sale proceeds. CIL will work with you to facilitate a smooth transaction.</p>
+            </div>
+            <div class="faq-item">
+                <h4>What happens after loan repayment?</h4>
+                <p>You own a debt-free, profitable hotel. You can choose to continue CIL management or take over independently.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Hotel Turnaround Services</h3>
+                <p>A Division of Collaborative Investment Ltd. We revive underperforming hotels and restore them to profitability.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../services.html">Services</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                    <li><a href="../blog.html">Blog</a></li>
+                    <li><a href="../invest/faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Hotel Owners</h4>
+                <ul>
+                    <li><a href="../hotel-management/apply.html">Apply for Management</a></li>
+                    <li><a href="../workforce/index.html">Hire Staff</a></li>
+                    <li><a href="../for-sale/index.html">Sell Your Hotel</a></li>
+                    <li><a href="../find-hotels.html">Find Hotels</a></li>
+                    <li><a href="Apply-Cil-hotel-loan.html">Apply for CIL Hotel Loan <span class="coming-soon-tag">Coming Soon</span></a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Investors</h4>
+                <ul>
+                    <li><a href="../invest/index.html">Current Opportunities</a></li>
+                    <li><a href="../invest/prospectus.html">Prospectus</a></li>
+                    <li><a href="../for-sale/index.html">Buy A Hotel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Travelers</h4>
+                <ul>
+                    <li><a href="../find-hotels.html">Find Hotels</a></li>
+                    <li><a href="../find-hotels.html">Nearby Search</a></li>
+                    <li><a href="../certified-hotels.html">CIL Certified Hotels</a></li>
+                    <li><a href="../blog.html">Travel Guide</a></li>
+                </ul>
+                <h4 style="margin-top: 1rem;">Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> 0800 CIL HOTEL</li>
+                    <li><i class="fas fa-envelope"></i> hotels@cilholding.ng</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Hotel Turnaround Services — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="../legal/privacy.html">Privacy Policy</a> | <a href="../legal/terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '1.5rem';
+                navLinks.style.boxShadow = '0 10px 25px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+                navLinks.style.gap = '1rem';
+            }
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+            navLinks.style.gap = '';
+        }
+    });
+    
+    // Launch timer - set launch date to September 1, 2026
+    const launchDate = new Date(2027, 6, 1, 0, 0, 0).getTime();
+    
+    function updateTimer() {
+        const now = new Date().getTime();
+        const distance = launchDate - now;
+        
+        if (distance < 0) {
+            document.getElementById('days').innerHTML = '00';
+            document.getElementById('hours').innerHTML = '00';
+            document.getElementById('minutes').innerHTML = '00';
+            document.getElementById('seconds').innerHTML = '00';
+            return;
+        }
+        
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        document.getElementById('days').innerHTML = days.toString().padStart(2, '0');
+        document.getElementById('hours').innerHTML = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').innerHTML = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').innerHTML = seconds.toString().padStart(2, '0');
+    }
+    
+    updateTimer();
+    setInterval(updateTimer, 1000);
+    
+    // Interest form submission
+    function submitInterest(event) {
+        event.preventDefault();
+        
+        const fullName = document.getElementById('fullName').value;
+        const hotelName = document.getElementById('hotelName').value;
+        const email = document.getElementById('email').value;
+        
+        if (!fullName || !hotelName || !email) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+        
+        // Hide form, show success message
+        document.getElementById('interestForm').style.display = 'none';
+        document.getElementById('successMessage').style.display = 'block';
+        
+        // In production, this would send data to a backend
+        console.log('Interest submitted:', {
+            fullName,
+            hotelName,
+            email,
+            phone: document.getElementById('phone').value,
+            location: document.getElementById('hotelLocation').value,
+            rooms: document.getElementById('roomCount').value,
+            loanAmount: document.getElementById('loanAmount').value,
+            challenges: document.getElementById('challenges').value
+        });
+    }
+</script>
+</body>
+</html>

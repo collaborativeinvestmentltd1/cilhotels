@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile – Guest Dashboard | CIL Hotel</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #1e293b; line-height: 1.6; background: #f8fafc; }
+        
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+        
+        /* Sidebar */
+        .sidebar { width: 280px; background: white; border-right: 1px solid #e2e8f0; position: fixed; height: 100vh; overflow-y: auto; padding: 2rem 0; }
+        .sidebar-header { padding: 0 1.5rem 1.5rem; border-bottom: 1px solid #e2e8f0; margin-bottom: 1.5rem; }
+        .sidebar-header .logo { display: flex; align-items: center; gap: 0.75rem; }
+        .sidebar-header .logo-img { width: 40px; height: 40px; object-fit: contain; }
+        .sidebar-header .logo-text { font-size: 1.2rem; font-weight: 700; color: #7C2D2D; }
+        .user-info { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+        .user-avatar { width: 50px; height: 50px; background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; margin-bottom: 0.75rem; }
+        .user-name { font-weight: 700; color: #0f2b5e; margin-bottom: 0.25rem; }
+        .user-email { font-size: 0.75rem; color: #64748b; }
+        
+        .sidebar-menu { list-style: none; padding: 0 1rem; }
+        .sidebar-menu li { margin-bottom: 0.25rem; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; color: #475569; text-decoration: none; border-radius: 12px; transition: all 0.3s; }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: #fef3c7; color: #7C2D2D; }
+        .sidebar-menu a i { width: 20px; }
+        
+        /* Main Content */
+        .main-content { flex: 1; margin-left: 280px; padding: 2rem; }
+        .page-header { margin-bottom: 2rem; }
+        .page-header h1 { font-size: 1.8rem; color: #0f2b5e; margin-bottom: 0.25rem; }
+        
+        /* Profile Card */
+        .profile-card { background: white; border-radius: 24px; border: 1px solid #e2e8f0; overflow: hidden; margin-bottom: 2rem; }
+        .profile-header { background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%); padding: 2rem; text-align: center; color: white; }
+        .profile-avatar { width: 100px; height: 100px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: #7C2D2D; font-size: 3rem; }
+        .profile-name { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .profile-email { opacity: 0.9; }
+        .profile-body { padding: 2rem; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-label { display: block; margin-bottom: 0.5rem; font-weight: 600; color: #1e293b; font-size: 0.85rem; }
+        .form-control { width: 100%; padding: 0.75rem 1rem; border: 1px solid #e2e8f0; border-radius: 12px; font-family: 'Inter', sans-serif; }
+        .form-control:focus { outline: none; border-color: #7C2D2D; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .btn-primary { background: #7C2D2D; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-primary:hover { background: #9B4B3C; }
+        .btn-outline { border: 1px solid #7C2D2D; color: #7C2D2D; background: transparent; padding: 0.75rem 1.5rem; border-radius: 12px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-outline:hover { background: #7C2D2D; color: white; }
+        
+        @media (max-width: 768px) { .sidebar { display: none; } .main-content { margin-left: 0; } .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="../public/Images/logo.jpg" alt="CIL Hotel" class="logo-img">
+                    <span class="logo-text">CIL Hotel</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    <div class="user-name" id="userName">Guest User</div>
+                    <div class="user-email" id="userEmail">guest@example.com</div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="guest.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="guest-booking.html"><i class="fas fa-calendar-alt"></i> My Bookings</a></li>
+                <li><a href="guest-favourite.html"><i class="fas fa-heart"></i> Favorites</a></li>
+                <li><a href="guest-payments.html"><i class="fas fa-credit-card"></i> Payments</a></li>
+                <li><a href="guest-profile.html" class="active"><i class="fas fa-user-cog"></i> Profile</a></li>
+                <li><a href="../index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+        
+        <main class="main-content">
+            <div class="page-header">
+                <h1>My Profile</h1>
+                <p style="color: #64748b;">Manage your personal information and preferences</p>
+            </div>
+            
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="profile-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="profile-name" id="displayName">Guest User</div>
+                    <div class="profile-email" id="displayEmail">guest@example.com</div>
+                </div>
+                <div class="profile-body">
+                    <form id="profileForm" onsubmit="saveProfile(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="firstName" placeholder="Enter first name">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" placeholder="Enter last name">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" id="email" placeholder="Enter email address">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Phone Number</label>
+                            <input type="tel" class="form-control" id="phone" placeholder="Enter phone number">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Preferred Language</label>
+                                <select class="form-control" id="language">
+                                    <option value="en">English</option>
+                                    <option value="ha">Hausa</option>
+                                    <option value="yo">Yoruba</option>
+                                    <option value="ig">Igbo</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Newsletter</label>
+                                <select class="form-control" id="newsletter">
+                                    <option value="yes">Subscribe to updates</option>
+                                    <option value="no">Don't subscribe</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                            <button type="submit" class="btn-primary">Save Changes</button>
+                            <button type="button" class="btn-outline" onclick="changePassword()">Change Password</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        function loadProfile() {
+            const user = JSON.parse(localStorage.getItem('cil_user') || '{}');
+            document.getElementById('firstName').value = user.firstName || '';
+            document.getElementById('lastName').value = user.lastName || '';
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('phone').value = user.phone || '';
+            document.getElementById('language').value = user.language || 'en';
+            document.getElementById('newsletter').value = user.newsletter || 'yes';
+            
+            const fullName = user.firstName ? `${user.firstName} ${user.lastName || ''}` : 'Guest User';
+            document.getElementById('displayName').textContent = fullName;
+            document.getElementById('displayEmail').textContent = user.email || 'guest@example.com';
+            document.getElementById('userName').textContent = fullName;
+            document.getElementById('userEmail').textContent = user.email || 'guest@example.com';
+        }
+        
+        function saveProfile(event) {
+            event.preventDefault();
+            const user = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                language: document.getElementById('language').value,
+                newsletter: document.getElementById('newsletter').value
+            };
+            localStorage.setItem('cil_user', JSON.stringify(user));
+            loadProfile();
+            alert('✅ Profile updated successfully!');
+        }
+        
+        function changePassword() {
+            alert('🔐 Password reset link will be sent to your registered email address.\n\nIn production, this would trigger a password reset email.');
+        }
+        
+        loadProfile();
+    </script>
+</body>
+</html>

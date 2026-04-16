@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us – CIL Hotel Turnaround Services</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.5rem;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #7C2D2D;
+            display: block;
+            letter-spacing: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+        
+        .nav-links > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover,
+        .nav-links > a.active {
+            color: #7C2D2D;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #7C2D2D;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #7C2D2D;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #6B2626 0%, #8A4133 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 45, 45, 0.2);
+        }
+        
+        .btn-outline {
+            border: 2px solid #7C2D2D;
+            color: #7C2D2D;
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: #7C2D2D;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7C2D2D;
+        }
+        
+        /* About Hero */
+        .about-hero {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .about-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .about-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-light {
+            background: #f8fafc;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #7C2D2D;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Mission Vision Grid */
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .mission-card, .vision-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .mission-card h2, .vision-card h2 {
+            color: #7C2D2D;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .mission-card p, .vision-card p {
+            color: #475569;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        
+        /* Story Section */
+        .story-section {
+            padding: 4rem 0;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .story-content h2 {
+            color: #7C2D2D;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+        
+        .story-content p {
+            color: #475569;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Values Grid */
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .value-item {
+            text-align: center;
+            padding: 2rem 1rem;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .value-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .value-item h4 {
+            font-size: 1.3rem;
+            color: #7C2D2D;
+            margin-bottom: 1rem;
+        }
+        
+        .value-item p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            padding: 4rem 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Team Section */
+        .team-section {
+            padding: 4rem 0;
+        }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .team-member {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+        
+        .member-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 3rem;
+            overflow: hidden;
+        }
+        
+        .team-member h4 {
+            font-size: 1.2rem;
+            color: #7C2D2D;
+            margin-bottom: 0.5rem;
+        }
+        
+        .member-title {
+            color: #f18f01;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+        
+        .member-bio {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0b1f3a;
+            color: #94a3b8;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #D4AF37;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #D4AF37;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e3a5f;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .values-grid,
+            .team-grid,
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid,
+            .team-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="images/logo.svg" alt="CIL Hotel Turnaround Services" class="logo-img" onerror="this.src='https://via.placeholder.com/40x40?text=CIL'">
+                    <div>
+                        <span class="logo-text">CIL Hotel</span>
+                        <span class="logo-sub">Turnaround Services</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" class="active">About</a>
+                <a href="services.html">Services</a>
+                
+                <!-- Hotels Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Hotels <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="hotel-management/apply.html">Apply For Management</a>
+                        <a href="for-sale/index.html">Sell Your Hotel</a>
+                    </div>
+                </div>
+                
+                <!-- Invest Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Invest <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="invest/index.html">Opportunities</a>
+                        <a href="invest/prospectus.html">Prospectus</a>
+                        <a href="invest/faq.html">FAQ</a>
+                    </div>
+                </div>
+                
+                <a href="workforce/index.html">Workforce</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                
+                <!-- Portal Dropdown (replaces Apply for Management button) -->
+                <div class="dropdown">
+                    <a href="#"><i class="fas fa-user-circle"></i> Portal <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="portal/register.html"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="portal/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+    <div class="container">
+        <h1>About CIL Hotel Turnaround Services</h1>
+        <p>We are on a mission to revive underperforming hotels across Nigeria, transforming them into profitable, distinguished properties that guests love and investors trust.</p>
+    </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="section">
+    <div class="container">
+        <div class="mission-vision">
+            <div class="mission-card">
+                <h2>Our Mission</h2>
+                <p>
+                    To acquire underperforming hotels across Nigeria, renovate them to modern standards,
+                    implement professional management systems, and restore them to profitability — creating
+                    value for owners, investors, guests, and the communities we serve.
+                </p>
+            </div>
+            
+            <div class="vision-card">
+                <h2>Our Vision</h2>
+                <p>
+                    To become Nigeria's most trusted hotel turnaround partner, transforming distressed
+                    properties into distinguished hospitality destinations, and creating a portfolio of
+                    exceptional hotels that set the standard for excellence.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OUR STORY -->
+<section class="story-section section-light">
+    <div class="container">
+        <div class="story-content">
+            <h2>Our Story</h2>
+            <p>
+                CIL Hotel Turnaround Services was born from a simple observation: Nigeria's hospitality
+                industry is filled with potential, yet too many hotels are underperforming. Beautiful
+                properties with prime locations were struggling due to poor management, deferred maintenance,
+                and lack of professional systems.
+            </p>
+            <p>
+                As a division of Collaborative Investment Ltd (CIL), we saw an opportunity. With our parent
+                company's expertise in business development, investment management, and operations across
+                multiple sectors — including construction, solar, furniture, and property management — we
+                realized we had the perfect toolkit to revive hotels.
+            </p>
+            <p>
+                Today, we've turned around over 15 hotels across Lagos, Abuja, and Port Harcourt. We've
+                increased occupancy rates from below 40% to over 85%, boosted revenue by an average of 3x,
+                and created hundreds of jobs. But more importantly, we've restored the pride of hotel owners
+                who thought their dreams were lost.
+            </p>
+            <p>
+                Our approach is simple: we see potential where others see problems. We invest in people,
+                properties, and systems. And we deliver results — every time.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- OUR VALUES -->
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Core Values</h2>
+            <p>These principles guide everything we do at CIL Hotel Turnaround Services.</p>
+        </div>
+        
+        <div class="values-grid">
+            <div class="value-item">
+                <div class="value-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h4>Excellence</h4>
+                <p>We don't cut corners. Every hotel we touch is transformed to the highest standards.</p>
+            </div>
+            
+            <div class="value-item">
+                <div class="value-icon">
+                    <i class="fas fa-handshake"></i>
+                </div>
+                <h4>Integrity</h4>
+                <p>We do what we say. Transparent deals, honest communication, and fair partnerships.</p>
+            </div>
+            
+            <div class="value-item">
+                <div class="value-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h4>Results</h4>
+                <p>We measure success by profitability. If the numbers don't improve, we haven't done our job.</p>
+            </div>
+            
+            <div class="value-item">
+                <div class="value-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4>Partnership</h4>
+                <p>We grow with our hotel owners, investors, and team members. Your success is our success.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>15+</h3>
+                <p>Hotels Turned Around</p>
+            </div>
+            <div class="stat-item">
+                <h3>85%</h3>
+                <p>Average Occupancy Increase</p>
+            </div>
+            <div class="stat-item">
+                <h3>3x</h3>
+                <p>Average Revenue Growth</p>
+            </div>
+            <div class="stat-item">
+                <h3>200+</h3>
+                <p>Jobs Created</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LEADERSHIP TEAM -->
+<section class="team-section section-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Leadership</h2>
+            <p>Experienced professionals with a passion for hospitality and a track record of results.</p>
+        </div>
+        
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-image">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h4>[Your Name]</h4>
+                <div class="member-title">Managing Director</div>
+                <p class="member-bio">
+                    Visionary leader with 15+ years in hospitality investment and operations. 
+                    Previously turned around 8 hotels across West Africa.
+                </p>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h4>[Name]</h4>
+                <div class="member-title">Head of Operations</div>
+                <p class="member-bio">
+                    Former General Manager at leading international hotel chains. 
+                    Expert in operational efficiency, staff training, and guest experience.
+                </p>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h4>[Name]</h4>
+                <div class="member-title">Head of Investments</div>
+                <p class="member-bio">
+                    Investment specialist with expertise in hospitality real estate, 
+                    financial modeling, and investor relations.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHAT MAKES US DIFFERENT -->
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>What Makes Us Different</h2>
+            <p>Why CIL is the partner of choice for hotel owners and investors.</p>
+        </div>
+        
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 2rem;">
+            <div style="display: flex; gap: 1rem;">
+                <div style="font-size: 2rem; color: #7C2D2D;">✓</div>
+                <div>
+                    <h4 style="color: #7C2D2D; margin-bottom: 0.5rem;">Integrated Ecosystem</h4>
+                    <p style="color: #64748b;">Access to CIL's full network — construction, solar, furniture, property management — for comprehensive hotel transformation.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <div style="font-size: 2rem; color: #7C2D2D;">✓</div>
+                <div>
+                    <h4 style="color: #7C2D2D; margin-bottom: 0.5rem;">Proven Turnaround Model</h4>
+                    <p style="color: #64748b;">Our 5-step process (Assessment → Acquisition → Renovation → Management → Exit) delivers consistent results.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <div style="font-size: 2rem; color: #7C2D2D;">✓</div>
+                <div>
+                    <h4 style="color: #7C2D2D; margin-bottom: 0.5rem;">Capital + Expertise</h4>
+                    <p style="color: #64748b;">We don't just advise — we invest our own capital alongside our partners, aligning incentives for success.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <div style="font-size: 2rem; color: #7C2D2D;">✓</div>
+                <div>
+                    <h4 style="color: #7C2D2D; margin-bottom: 0.5rem;">Long-Term Partnership</h4>
+                    <p style="color: #64748b;">We don't flip and leave. We manage for the long term, ensuring sustained profitability and property value.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="stats-section" style="background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%); padding: 4rem 0;">
+    <div class="container" style="text-align: center;">
+        <h2 style="color: white; font-size: 2rem; margin-bottom: 1rem;">Ready to Transform Your Hotel?</h2>
+        <p style="color: white; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">Whether you're looking to sell, invest, or partner — we're here to help.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <a href="hotel-management/apply.html" class="btn btn-outline" style="border-color: white; color: white;">Apply for Management</a>
+            <a href="invest/index.html" class="btn btn-primary" style="background: #D4AF37; color: #1e293b;">Invest With Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Hotel Turnaround Services</h3>
+                <p>A Division of Collaborative Investment Ltd. We revive underperforming hotels and restore them to profitability.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="invest/faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Hotel Owners</h4>
+                <ul>
+                    <li><a href="hotel-management/apply.html">Apply for Management</a></li>
+                    <li><a href="workforce/index.html">Hire Staff</a></li>
+                    <li><a href="for-sale/index.html">Sell Your Hotel</a></li>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Investors</h4>
+                <ul>
+                    <li><a href="invest/index.html">Current Opportunities</a></li>
+                    <li><a href="invest/prospectus.html">Prospectus</a></li>
+                    <li><a href="for-sale/index.html">Buy A Hotel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Travelers</h4>
+                <ul>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                    <li><a href="find-hotels.html">Nearby Search</a></li>
+                    <li><a href="certified-hotels.html">CIL Certified Hotels</a></li>
+                    <li><a href="blog.html">Travel Guide</a></li>
+                </ul>
+                <h4 style="margin-top: 1rem;">Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> 0800 CIL HOTEL</li>
+                    <li><i class="fas fa-envelope"></i> hotels@cilholding.ng</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Hotel Turnaround Services — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="legal/privacy.html">Privacy Policy</a> | <a href="legal/terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    // Close mobile menu on window resize
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+</script>
+</body>
+</html>

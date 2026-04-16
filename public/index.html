@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIL Hotel Turnaround Services – Reviving Hospitality</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    
+    <style>
+        /* ----- CSS RESET ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* ----- TYPOGRAPHY ----- */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #7C2D2D;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .section-title p {
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        /* ----- HEADER & NAVIGATION ----- */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.75rem;
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: #7C2D2D;
+        }
+        
+        .logo-sub {
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: #7C2D2D;
+            display: block;
+            letter-spacing: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-links > a:hover {
+            color: #7C2D2D;
+        }
+        
+        /* Dropdown Styles */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.95rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.75rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #7C2D2D;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+            z-index: 100;
+            margin-top: 0.75rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #7C2D2D;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.75rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #6B2626 0%, #8A4133 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(124, 45, 45, 0.25);
+        }
+        
+        .btn-outline {
+            border: 2px solid #7C2D2D;
+            color: #7C2D2D;
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: #7C2D2D;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-gold {
+            background: #D4AF37;
+            color: #1e293b;
+        }
+        
+        .btn-gold:hover {
+            background: #c4a12e;
+            transform: translateY(-2px);
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7C2D2D;
+        }
+        
+        .coming-soon-tag {
+            display: inline-block;
+            background: #fef3c7;
+            color: #b45309;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+        
+        /* ----- HERO SECTION ----- */
+        .hero {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '🏨';
+            position: absolute;
+            bottom: -50px;
+            right: -50px;
+            font-size: 20rem;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.85;
+        }
+        
+        /* Login Card */
+        .login-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .login-header i {
+            font-size: 2.5rem;
+            color: #7C2D2D;
+            margin-bottom: 0.5rem;
+        }
+        
+        .login-header h3 {
+            font-size: 1.5rem;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+        
+        .login-header p {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.85rem;
+        }
+        
+        .input-icon {
+            position: relative;
+        }
+        
+        .input-icon i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+        
+        .input-icon input {
+            width: 100%;
+            padding: 0.85rem 1rem 0.85rem 2.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .input-icon input:focus {
+            outline: none;
+            border-color: #7C2D2D;
+            box-shadow: 0 0 0 3px rgba(124, 45, 45, 0.1);
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #94a3b8;
+        }
+        
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-size: 0.8rem;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: #475569;
+        }
+        
+        .checkbox-label input {
+            width: 1rem;
+            height: 1rem;
+            accent-color: #7C2D2D;
+        }
+        
+        .forgot-link {
+            color: #7C2D2D;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .forgot-link:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-login {
+            width: 100%;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            border: none;
+            padding: 0.85rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+        
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(124, 45, 45, 0.3);
+        }
+        
+        .register-prompt {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+        }
+        
+        .register-prompt a {
+            color: #7C2D2D;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .register-prompt a:hover {
+            text-decoration: underline;
+        }
+        
+        .login-divider {
+            position: relative;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .login-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #e2e8f0;
+        }
+        
+        .login-divider span {
+            position: relative;
+            background: white;
+            padding: 0 1rem;
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+        
+        .social-login {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+        
+        .social-btn.google {
+            color: #DB4437;
+        }
+        
+        .social-btn.linkedin {
+            color: #0077B5;
+        }
+        
+        .social-btn:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-light {
+            background: #f8fafc;
+        }
+        
+        /* Problem Grid */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 1.75rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .problem-icon {
+            width: 65px;
+            height: 65px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: #7C2D2D;
+            font-size: 1.6rem;
+        }
+        
+        .problem-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #7C2D2D;
+        }
+        
+        .problem-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 35px rgba(124, 45, 45, 0.1);
+        }
+        
+        .service-icon {
+            width: 75px;
+            height: 75px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #7C2D2D;
+        }
+        
+        .service-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        /* CIL Hotel Loan Banner - Coming Soon */
+        .loan-banner {
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            border-radius: 24px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            text-align: center;
+            border: 1px solid #fed7aa;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .loan-banner::before {
+            content: '💰';
+            position: absolute;
+            right: -30px;
+            bottom: -30px;
+            font-size: 10rem;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .loan-badge {
+            display: inline-block;
+            background: #b45309;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        
+        .loan-banner h2 {
+            font-size: 2rem;
+            color: #b45309;
+            margin-bottom: 1rem;
+        }
+        
+        .loan-banner p {
+            color: #92400e;
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .loan-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .loan-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #b45309;
+            font-size: 0.9rem;
+        }
+        
+        .loan-feature i {
+            font-size: 1.2rem;
+        }
+        
+        .btn-loan {
+            background: #b45309;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+        }
+        
+        .btn-loan:hover {
+            background: #9b3a07;
+        }
+        
+        /* Process Steps */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .process-step {
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 55px;
+            height: 55px;
+            background: #7C2D2D;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+        
+        .process-step h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #7C2D2D;
+        }
+        
+        .process-step p {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        /* Featured Hotels Section */
+        .featured-hotels-section {
+            background: #f8fafc;
+            padding: 5rem 0;
+        }
+        
+        .hotels-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .hotel-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .hotel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(124, 45, 45, 0.1);
+        }
+        
+        .hotel-image {
+            height: 200px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 3rem;
+        }
+        
+        .hotel-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #7C2D2D;
+            color: white;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        
+        .hotel-badge.cil {
+            background: #7C2D2D;
+        }
+        
+        .hotel-badge.featured {
+            background: #D4AF37;
+            color: #1e293b;
+        }
+        
+        .hotel-content {
+            padding: 1.5rem;
+        }
+        
+        .hotel-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #7C2D2D;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hotel-location {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 0.75rem;
+        }
+        
+        .hotel-location i {
+            color: #7C2D2D;
+            margin-right: 0.25rem;
+        }
+        
+        .hotel-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hotel-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .stars {
+            color: #f59e0b;
+            font-size: 0.8rem;
+        }
+        
+        .rating-value {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        .hotel-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .amenity {
+            font-size: 0.7rem;
+            background: #f1f5f9;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            color: #475569;
+        }
+        
+        .hotel-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        .find-hotels-cta {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .btn-large {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Booking Modal */
+        .booking-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .booking-modal.active {
+            display: flex;
+        }
+        
+        .booking-modal-content {
+            background: white;
+            border-radius: 32px;
+            max-width: 450px;
+            width: 90%;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        
+        .booking-modal-content i {
+            font-size: 4rem;
+            color: #7C2D2D;
+            margin-bottom: 1rem;
+        }
+        
+        .booking-modal-content h2 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .booking-modal-content p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+        
+        .booking-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Workforce Grid */
+        .workforce-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .workforce-card {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .workforce-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .workforce-icon {
+            width: 80px;
+            height: 80px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: #7C2D2D;
+            font-size: 2rem;
+        }
+        
+        /* CTA Card */
+        .cta-card {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            border-radius: 28px;
+            padding: 3rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-card p {
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0b1f3a;
+            color: #94a3b8;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #D4AF37;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 38px;
+            height: 38px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #D4AF37;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e3a5f;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .hero-content {
+                text-align: center;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+            }
+            
+            .login-card {
+                max-width: 450px;
+                margin: 0 auto;
+            }
+            
+            .problem-grid,
+            .services-grid,
+            .workforce-grid,
+            .hotels-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .process-steps {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .loan-banner h2 {
+                font-size: 1.5rem;
+            }
+            
+            .loan-features {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.75rem;
+            }
+            
+            .problem-grid,
+            .services-grid,
+            .workforce-grid,
+            .hotels-grid,
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-login {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="public/Images/logo.jpg" alt="CIL Hotel Turnaround Services" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL Hotel</span>
+                        <span class="logo-sub">Turnaround Services</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                
+                <!-- Hotels Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Hotels <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="hotel-management/apply.html">Apply For Management</a>
+                        <a href="for-sale/index.html">Sell Your Hotel</a>
+                        <a href="find-hotels.html">Find Nearby Hotels</a>
+                        <a href="loans/Apply-Cil-hotel-loan.html">Apply for CIL Hotel Loan <span class="coming-soon-tag">Coming Soon</span></a>
+                    </div>
+                </div>
+                
+                <!-- Invest Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Invest <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="invest/index.html">Opportunities</a>
+                        <a href="invest/prospectus.html">Prospectus</a>
+                        <a href="invest/faq.html">FAQ</a>
+                    </div>
+                </div>
+                
+                <a href="workforce/index.html">Workforce</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                
+                <!-- Portal Dropdown -->
+                <div class="dropdown">
+                    <a href="#"><i class="fas fa-user-circle"></i> Portal <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="portal/register.html"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="portal/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <h1>From Distressed to Distinguished.</h1>
+                <p>We acquire underperforming hotels, renovate them, implement professional management, and restore profitability. Whether you want to sell, invest, or partner — we make hospitality profitable again.</p>
+                <div class="hero-buttons">
+                    <a href="hotel-management/apply.html" class="btn btn-outline" style="border-color: white; color: white;">Apply for Management</a>
+                    <a href="invest/index.html" class="btn btn-gold">Invest With Us</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Hotels Turned Around</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">85%</div>
+                        <div class="stat-label">Avg Occupancy Increase</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">3x</div>
+                        <div class="stat-label">ROI for Investors</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <div class="login-card">
+                    <div class="login-header">
+                        <i class="fas fa-hotel"></i>
+                        <h3>Customer Account</h3>
+                        <p>Sign in to your account</p>
+                    </div>
+                    
+                    <form id="portalLoginForm" onsubmit="handlePortalLogin(event)">
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" placeholder="Enter your email" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Password</label>
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" placeholder="Enter your password" required>
+                                <span class="toggle-password" onclick="togglePassword(this)">
+                                    <i class="fas fa-eye-slash"></i>
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox"> Remember me
+                            </label>
+                            <a href="#" class="forgot-link">Forgot Password?</a>
+                        </div>
+                        
+                        <button type="submit" class="btn-login">Sign In</button>
+                        
+                        <div class="register-prompt">
+                            Don't have an account? <a href="portal/register.html">Register here</a>
+                        </div>
+                    </form>
+                    
+                    <div class="login-divider">
+                        <span>Or continue with</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button class="social-btn google" onclick="socialLogin('google')">
+                            <i class="fab fa-google"></i> Google
+                        </button>
+                        <button class="social-btn linkedin" onclick="socialLogin('linkedin')">
+                            <i class="fab fa-linkedin-in"></i> LinkedIn
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROBLEM SECTION -->
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Why Hotels Fail</h2>
+            <p>The hospitality industry is tough. Without the right expertise, hotels struggle.</p>
+        </div>
+        
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="problem-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Poor Management</h3>
+                <p>Lack of professional hospitality expertise leads to operational chaos.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon"><i class="fas fa-hammer"></i></div>
+                <h3>Deferred Maintenance</h3>
+                <p>Buildings and facilities in disrepair drive guests away.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon"><i class="fas fa-star-half-alt"></i></div>
+                <h3>Weak Brand Presence</h3>
+                <p>No online visibility, poor reviews, low occupancy rates.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon"><i class="fas fa-chart-pie"></i></div>
+                <h3>Financial Distress</h3>
+                <p>Debt, negative cash flow, inability to invest in upgrades.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="section section-light" id="services">
+    <div class="container">
+        <div class="section-title">
+            <h2>What We Do</h2>
+            <p>Complete hotel turnaround solutions from acquisition to exit.</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-building"></i></div>
+                <h3>Hotel Acquisition</h3>
+                <p>We identify and purchase underperforming hotels with potential. Hotel owners can apply for management, and investors can partner with us to start new hotels.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
+                <h3>Renovation & Refurbishment</h3>
+                <p>Full-scale renovation, interior design, and brand refresh to modern standards.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Operational Overhaul</h3>
+                <p>Professional management systems, staff training, and standard operating procedures.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-chart-simple"></i></div>
+                <h3>Revenue Management</h3>
+                <p>Optimized pricing strategies, distribution channels, and booking systems.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+                <h3>Marketing & Branding</h3>
+                <p>Complete rebranding, digital marketing, online presence, and reputation management.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon"><i class="fas fa-file-signature"></i></div>
+                <h3>Management Contracts</h3>
+                <p>Ongoing professional management for owners who want to retain ownership long-term.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CIL HOTEL LOAN - COMING SOON BANNER -->
+<div class="container">
+    <div class="loan-banner">
+        <span class="loan-badge"><i class="fas fa-hourglass-half"></i> Coming Soon - Q3 2026</span>
+        <h2><i class="fas fa-hand-holding-usd"></i> CIL Hotel Loan Program</h2>
+        <p>Revolutionary financing for hotel owners. Get the funds you need with professional management included. Loan repaid from hotel revenue — no out-of-pocket payments!</p>
+        <div class="loan-features">
+            <div class="loan-feature"><i class="fas fa-check-circle"></i> No Upfront Payment</div>
+            <div class="loan-feature"><i class="fas fa-check-circle"></i> Repaid from Revenue</div>
+            <div class="loan-feature"><i class="fas fa-check-circle"></i> Professional Management</div>
+            <div class="loan-feature"><i class="fas fa-check-circle"></i> Debt-Free Ownership</div>
+        </div>
+        <a href="loans/Apply-Cil-hotel-loan.html" class="btn btn-loan"><i class="fas fa-bell"></i> Get Notified When Available</a>
+        <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.8;">Be the first to know when CIL Hotel Loans launch</p>
+    </div>
+</div>
+
+<!-- PROCESS SECTION -->
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Turnaround Process</h2>
+            <p>Proven methodology that delivers results.</p>
+        </div>
+        
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4>Assessment</h4>
+                <p>Comprehensive audit of property, operations, and finances.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4>Acquisition</h4>
+                <p>Purchase underperforming hotel or sign management contract.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4>Renovation</h4>
+                <p>Targeted upgrades that maximize ROI.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4>Management</h4>
+                <p>Professional operations, marketing, and revenue management.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">5</div>
+                <h4>Exit / Growth</h4>
+                <p>Sell at premium or continue profitable operations.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED HOTELS SECTION -->
+<section class="featured-hotels-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Featured Hotels Near You</h2>
+            <p>Discover our curated selection of premium accommodations. CIL-managed hotels are certified for quality.</p>
+        </div>
+        
+        <div class="hotels-grid" id="hotelsGrid">
+            <div class="hotel-card">
+                <div class="hotel-image"><i class="fas fa-hotel"></i></div>
+                <div class="hotel-content">
+                    <span class="hotel-badge cil"><i class="fas fa-check-circle"></i> CIL Managed</span>
+                    <h3 class="hotel-name">The Victoria Hotel</h3>
+                    <div class="hotel-location"><i class="fas fa-map-marker-alt"></i> Victoria Island, Lagos</div>
+                    <div class="hotel-price">From ₦65,000/night</div>
+                    <div class="hotel-rating"><div class="stars">★★★★★</div><span class="rating-value">4.8 (245 reviews)</span></div>
+                    <div class="hotel-amenities"><span class="amenity"><i class="fas fa-wifi"></i> Free WiFi</span><span class="amenity"><i class="fas fa-swimming-pool"></i> Pool</span><span class="amenity"><i class="fas fa-utensils"></i> Restaurant</span><span class="amenity"><i class="fas fa-dumbbell"></i> Gym</span></div>
+                    <div class="hotel-actions"><button class="btn btn-outline btn-sm" onclick="viewHotelDetails('The Victoria Hotel')">Details</button><button class="btn btn-primary btn-sm" onclick="openBookingModal('The Victoria Hotel')">Book Now</button></div>
+                </div>
+            </div>
+            <div class="hotel-card">
+                <div class="hotel-image"><i class="fas fa-building"></i></div>
+                <div class="hotel-content">
+                    <span class="hotel-badge featured"><i class="fas fa-crown"></i> Featured</span>
+                    <h3 class="hotel-name">Sunset Beach Resort</h3>
+                    <div class="hotel-location"><i class="fas fa-map-marker-alt"></i> Lekki Phase 1, Lagos</div>
+                    <div class="hotel-price">From ₦75,000/night</div>
+                    <div class="hotel-rating"><div class="stars">★★★★☆</div><span class="rating-value">4.5 (189 reviews)</span></div>
+                    <div class="hotel-amenities"><span class="amenity"><i class="fas fa-wifi"></i> Free WiFi</span><span class="amenity"><i class="fas fa-swimming-pool"></i> Infinity Pool</span><span class="amenity"><i class="fas fa-utensils"></i> Beachfront Dining</span><span class="amenity"><i class="fas fa-spa"></i> Spa</span></div>
+                    <div class="hotel-actions"><button class="btn btn-outline btn-sm" onclick="viewHotelDetails('Sunset Beach Resort')">Details</button><button class="btn btn-primary btn-sm" onclick="openBookingModal('Sunset Beach Resort')">Book Now</button></div>
+                </div>
+            </div>
+            <div class="hotel-card">
+                <div class="hotel-image"><i class="fas fa-city"></i></div>
+                <div class="hotel-content">
+                    <span class="hotel-badge cil"><i class="fas fa-check-circle"></i> CIL Managed</span>
+                    <h3 class="hotel-name">Ikeja Grand Hotel</h3>
+                    <div class="hotel-location"><i class="fas fa-map-marker-alt"></i> Ikeja, Lagos</div>
+                    <div class="hotel-price">From ₦35,000/night</div>
+                    <div class="hotel-rating"><div class="stars">★★★★☆</div><span class="rating-value">4.3 (312 reviews)</span></div>
+                    <div class="hotel-amenities"><span class="amenity"><i class="fas fa-wifi"></i> Free WiFi</span><span class="amenity"><i class="fas fa-utensils"></i> Restaurant</span><span class="amenity"><i class="fas fa-parking"></i> Free Parking</span></div>
+                    <div class="hotel-actions"><button class="btn btn-outline btn-sm" onclick="viewHotelDetails('Ikeja Grand Hotel')">Details</button><button class="btn btn-primary btn-sm" onclick="openBookingModal('Ikeja Grand Hotel')">Book Now</button></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="find-hotels-cta">
+            <a href="find-hotels.html" class="btn btn-primary btn-large"><i class="fas fa-map-marker-alt"></i> Find More Hotels Near You</a>
+            <p style="margin-top: 1rem; color: #64748b; font-size: 0.85rem;">Discover hundreds of hotels across Lagos, Abuja, Port Harcourt and more.</p>
+        </div>
+    </div>
+</section>
+
+<!-- WORKFORCE SECTION -->
+<section class="section section-light" id="workforce">
+    <div class="container">
+        <div class="section-title">
+            <h2>Dedicated Hotel Workforce</h2>
+            <p>Need qualified hotel staff? CIL provides trained, verified professionals for your hotel.</p>
+        </div>
+        
+        <div class="workforce-grid">
+            <div class="workforce-card"><div class="workforce-icon"><i class="fas fa-user-tie"></i></div><h3>Management Staff</h3><p>General Managers, Front Office Managers, Housekeeping Managers</p></div>
+            <div class="workforce-card"><div class="workforce-icon"><i class="fas fa-concierge-bell"></i></div><h3>Front Desk & Guest Services</h3><p>Receptionists, Concierge, Guest Relations Officers</p></div>
+            <div class="workforce-card"><div class="workforce-icon"><i class="fas fa-utensils"></i></div><h3>Food & Beverage</h3><p>Chefs, Kitchen Staff, Waiters, Bartenders, Sommeliers</p></div>
+            <div class="workforce-card"><div class="workforce-icon"><i class="fas fa-broom"></i></div><h3>Housekeeping</h3><p>Room Attendants, Laundry Staff, Public Area Cleaners</p></div>
+            <div class="workforce-card"><div class="workforce-icon"><i class="fas fa-shield-alt"></i></div><h3>Security</h3><p>Security Guards, CCTV Operators, Loss Prevention Officers</p></div>
+            <div class="workforce-card"><div class="workforce-icon"><i class="fas fa-tools"></i></div><h3>Maintenance & Engineering</h3><p>Technicians, Electricians, Plumbers, HVAC Specialists</p></div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="workforce/index.html" class="btn btn-primary">Request Staff →</a>
+        </div>
+    </div>
+</section>
+
+<!-- INVESTMENT CTA -->
+<section class="section">
+    <div class="container">
+        <div class="cta-card">
+            <h3>Invest in Hotel Turnarounds</h3>
+            <p>Partner with CIL to acquire and transform underperforming hotels. Minimum investment: ₦5,000,000. Projected returns: 20-30% annually.</p>
+            <a href="invest/index.html" class="btn btn-outline" style="border-color: white; color: white;">Request Investment Prospectus →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Modal -->
+<div id="bookingModal" class="booking-modal">
+    <div class="booking-modal-content">
+        <i class="fas fa-hotel"></i>
+        <h2>Create a Guest Account to Book</h2>
+        <p>Sign up for a free account to book hotels, save your favorites, and get exclusive deals.</p>
+        <div class="booking-buttons">
+            <a href="portal/register.html" class="btn btn-primary">Create Free Account</a>
+            <a href="portal/login.html" class="btn btn-outline">Sign In</a>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">Already have an account? Sign in to complete your booking.</p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Hotel Turnaround Services</h3>
+                <p>A Division of Collaborative Investment Ltd. We revive underperforming hotels and restore them to profitability.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="invest/faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Hotel Owners</h4>
+                <ul>
+                    <li><a href="hotel-management/apply.html">Apply for Management</a></li>
+                    <li><a href="workforce/index.html">Hire Staff</a></li>
+                    <li><a href="for-sale/index.html">Sell Your Hotel</a></li>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                    <li><a href="loans/Apply-Cil-hotel-loan.html">Apply for CIL Hotel Loan <span class="coming-soon-tag">Coming Soon</span></a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Investors</h4>
+                <ul>
+                    <li><a href="invest/index.html">Current Opportunities</a></li>
+                    <li><a href="invest/prospectus.html">Prospectus</a></li>
+                    <li><a href="for-sale/index.html">Buy A Hotel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Travelers</h4>
+                <ul>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                    <li><a href="find-hotels.html">Nearby Search</a></li>
+                    <li><a href="certified-hotels.html">CIL Certified Hotels</a></li>
+                    <li><a href="blog.html">Travel Guide</a></li>
+                </ul>
+                <h4 style="margin-top: 1rem;">Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> 0800 CIL HOTEL</li>
+                    <li><i class="fas fa-envelope"></i> hotels@cilholding.ng</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Hotel Turnaround Services — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="legal/privacy.html">Privacy Policy</a> | <a href="legal/terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '1.5rem';
+                navLinks.style.boxShadow = '0 10px 25px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+                navLinks.style.gap = '1rem';
+            }
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+            navLinks.style.gap = '';
+        }
+    });
+
+    // Toggle password visibility
+    function togglePassword(element) {
+        const input = element.previousElementSibling;
+        const icon = element.querySelector('i');
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        }
+    }
+    
+    // Handle portal login
+    function handlePortalLogin(event) {
+        event.preventDefault();
+        
+        const emailInput = document.querySelector('#portalLoginForm input[type="email"]');
+        const passwordInput = document.querySelector('#portalLoginForm input[type="password"]');
+        
+        const email = emailInput.value;
+        const password = passwordInput.value;
+        
+        if (!email || !password) {
+            alert('Please enter your email and password.');
+            return;
+        }
+        
+        if (email === 'hotelowner@cilhotels.ng' || email === 'demo@cilhotels.ng') {
+            alert('✅ Login successful! Redirecting to dashboard...\n\nWelcome to CIL Hotel Turnaround Services Portal.');
+        } else {
+            alert('❌ Invalid credentials.\n\nDemo credentials:\nEmail: hotelowner@cilhotels.ng\nPassword: demo123');
+        }
+    }
+    
+    // Social login demo
+    function socialLogin(provider) {
+        alert(`🔐 ${provider.charAt(0).toUpperCase() + provider.slice(1)} login demo.\n\nThis feature will be available in the full version.`);
+    }
+    
+    // Hotel functions
+    function viewHotelDetails(hotelName) {
+        alert(`📋 ${hotelName}\n\nView full details including room types, amenities, photos, and availability. Create a free account to book your stay!`);
+    }
+    
+    function openBookingModal(hotelName) {
+        const modal = document.getElementById('bookingModal');
+        modal.classList.add('active');
+    }
+    
+    function closeBookingModal() {
+        const modal = document.getElementById('bookingModal');
+        modal.classList.remove('active');
+    }
+    
+    // Close modal on outside click
+    window.onclick = function(event) {
+        const modal = document.getElementById('bookingModal');
+        if (event.target === modal) {
+            closeBookingModal();
+        }
+    }
+</script>
+</body>
+</html>

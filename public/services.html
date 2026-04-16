@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services – CIL Hotel Turnaround Services</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.5rem;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #7C2D2D;
+            display: block;
+            letter-spacing: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+        
+        .nav-links > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover,
+        .nav-links > a.active {
+            color: #7C2D2D;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #7C2D2D;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #7C2D2D;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #6B2626 0%, #8A4133 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 45, 45, 0.2);
+        }
+        
+        .btn-outline {
+            border: 2px solid #7C2D2D;
+            color: #7C2D2D;
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: #7C2D2D;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7C2D2D;
+        }
+        
+        /* Services Hero */
+        .services-hero {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .services-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .services-hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+        
+        .section-light {
+            background: #f8fafc;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: #7C2D2D;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Service Detail Card */
+        .service-detail {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .service-detail.reverse {
+            direction: rtl;
+        }
+        
+        .service-detail.reverse .service-content {
+            direction: ltr;
+        }
+        
+        .service-image {
+            height: 400px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .service-content {
+            padding: 2.5rem;
+        }
+        
+        .service-icon-large {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .service-content h3 {
+            font-size: 1.8rem;
+            color: #7C2D2D;
+            margin-bottom: 1rem;
+        }
+        
+        .service-content p {
+            color: #475569;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-features li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .service-features li i {
+            color: #10b981;
+            font-size: 1rem;
+        }
+        
+        /* Process Cards */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .process-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .process-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .process-number {
+            width: 50px;
+            height: 50px;
+            background: #7C2D2D;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+        
+        .process-card h4 {
+            font-size: 1.2rem;
+            color: #7C2D2D;
+            margin-bottom: 0.5rem;
+        }
+        
+        .process-card p {
+            color: #64748b;
+        }
+        
+        /* Pricing Card */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .pricing-header {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .pricing-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pricing-price {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        
+        .pricing-price span {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        
+        .pricing-body {
+            padding: 2rem;
+        }
+        
+        .pricing-body ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .pricing-body li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .pricing-body li i {
+            color: #10b981;
+        }
+        
+        .pricing-note {
+            font-size: 0.8rem;
+            color: #64748b;
+            text-align: center;
+            margin-top: 1rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0b1f3a;
+            color: #94a3b8;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #D4AF37;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #D4AF37;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e3a5f;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .service-detail {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-detail.reverse {
+                direction: ltr;
+            }
+            
+            .process-grid,
+            .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .services-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .process-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="public/Images/logo.jpg" alt="CIL Hotel Turnaround Services" class="logo-img" onerror="this.src='https://via.placeholder.com/40x40?text=CIL'">
+                    <div>
+                        <span class="logo-text">CIL Hotel</span>
+                        <span class="logo-sub">Turnaround Services</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html" class="active">Services</a>
+                
+                <!-- Hotels Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Hotels <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="hotel-management/apply.html">Apply For Management</a>
+                        <a href="for-sale/index.html">Sell Your Hotel</a>
+                    </div>
+                </div>
+                
+                <!-- Invest Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Invest <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="invest/index.html">Opportunities</a>
+                        <a href="invest/prospectus.html">Prospectus</a>
+                        <a href="invest/faq.html">FAQ</a>
+                    </div>
+                </div>
+                
+                <a href="workforce/index.html">Workforce</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                
+                <!-- Portal Dropdown (replaces Apply for Management button) -->
+                <div class="dropdown">
+                    <a href="#"><i class="fas fa-user-circle"></i> Portal <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="portal/register.html"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="portal/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- SERVICES HERO -->
+<section class="services-hero">
+    <div class="container">
+        <h1>Our Services</h1>
+        <p>Comprehensive hotel turnaround solutions designed to restore profitability and elevate guest experiences.</p>
+    </div>
+</section>
+
+<!-- SERVICE 1: HOTEL ACQUISITION -->
+<section class="section">
+    <div class="container">
+        <div class="service-detail">
+            <div class="service-image">
+                <img src="public/Images/hotel-acquisition.jpg" alt="Hotel Acquisition" onerror="this.src='https://via.placeholder.com/600x400?text=Hotel+Acquisition'">
+            </div>
+            <div class="service-content">
+                <div class="service-icon-large">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3>Hotel Acquisition</h3>
+                <p>We identify and purchase underperforming hotels with genuine potential. Our team conducts thorough due diligence, financial analysis, and market assessment to ensure every acquisition is positioned for successful turnaround.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Comprehensive property assessment</li>
+                    <li><i class="fas fa-check-circle"></i> Financial due diligence</li>
+                    <li><i class="fas fa-check-circle"></i> Market positioning analysis</li>
+                    <li><i class="fas fa-check-circle"></i> Competitive pricing negotiations</li>
+                    <li><i class="fas fa-check-circle"></i> Seamless ownership transition</li>
+                </ul>
+                <a href="hotel-management/apply.html" class="btn btn-primary">Sell Your Hotel →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE 2: RENOVATION & REFURBISHMENT -->
+<section class="section section-light">
+    <div class="container">
+        <div class="service-detail reverse">
+            <div class="service-image">
+                <img src="public/Images/hotel-renovation.jpg" alt="Hotel Renovation" onerror="this.src='https://via.placeholder.com/600x400?text=Hotel+Renovation'">
+            </div>
+            <div class="service-content">
+                <div class="service-icon-large">
+                    <i class="fas fa-paint-roller"></i>
+                </div>
+                <h3>Renovation & Refurbishment</h3>
+                <p>Transform tired properties into modern, desirable destinations. Our renovation team handles everything from structural repairs to interior design, ensuring every space meets modern guest expectations.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Full-scale structural renovation</li>
+                    <li><i class="fas fa-check-circle"></i> Interior design & styling</li>
+                    <li><i class="fas fa-check-circle"></i> MEP (Mechanical, Electrical, Plumbing) upgrades</li>
+                    <li><i class="fas fa-check-circle"></i> Brand refresh & signage</li>
+                    <li><i class="fas fa-check-circle"></i> Furniture, fixtures & equipment (FF&E) supply</li>
+                </ul>
+                <a href="hotel-management/apply.html" class="btn btn-outline">Discuss Your Renovation →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE 3: OPERATIONAL OVERHAUL -->
+<section class="section">
+    <div class="container">
+        <div class="service-detail">
+            <div class="service-image">
+                <img src="public/Images/hotel-operations.jpg" alt="Hotel Operations" onerror="this.src='https://via.placeholder.com/600x400?text=Hotel+Operations'">
+            </div>
+            <div class="service-content">
+                <div class="service-icon-large">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Operational Overhaul</h3>
+                <p>We implement professional management systems, train staff, and establish standard operating procedures that drive efficiency and guest satisfaction.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Standard Operating Procedures (SOPs)</li>
+                    <li><i class="fas fa-check-circle"></i> Staff training & development programs</li>
+                    <li><i class="fas fa-check-circle"></i> Organizational restructuring</li>
+                    <li><i class="fas fa-check-circle"></i> Cost optimization strategies</li>
+                    <li><i class="fas fa-check-circle"></i> Quality assurance systems</li>
+                </ul>
+                <a href="hotel-management/apply.html" class="btn btn-primary">Learn More →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE 4: REVENUE MANAGEMENT -->
+<section class="section section-light">
+    <div class="container">
+        <div class="service-detail reverse">
+            <div class="service-image">
+                <img src="public/Images/revenue-management.jpg" alt="Revenue Management" onerror="this.src='https://via.placeholder.com/600x400?text=Revenue+Management'">
+            </div>
+            <div class="service-content">
+                <div class="service-icon-large">
+                    <i class="fas fa-chart-simple"></i>
+                </div>
+                <h3>Revenue Management</h3>
+                <p>Maximize your hotel's revenue through dynamic pricing strategies, optimized distribution channels, and advanced booking systems.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Dynamic pricing strategies</li>
+                    <li><i class="fas fa-check-circle"></i> Channel management & distribution</li>
+                    <li><i class="fas fa-check-circle"></i> Online Travel Agency (OTA) optimization</li>
+                    <li><i class="fas fa-check-circle"></i> Corporate & group sales programs</li>
+                    <li><i class="fas fa-check-circle"></i> Performance analytics & reporting</li>
+                </ul>
+                <a href="invest/index.html" class="btn btn-outline">Invest in Hotel Turnarounds →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE 5: MARKETING & BRANDING -->
+<section class="section">
+    <div class="container">
+        <div class="service-detail">
+            <div class="service-image">
+                <img src="public/Images/hotel-marketing.jpg" alt="Hotel Marketing" onerror="this.src='https://via.placeholder.com/600x400?text=Hotel+Marketing'">
+            </div>
+            <div class="service-content">
+                <div class="service-icon-large">
+                    <i class="fas fa-bullhorn"></i>
+                </div>
+                <h3>Marketing & Branding</h3>
+                <p>Rebrand your hotel and establish a powerful online presence. Our marketing team drives visibility, builds reputation, and attracts the right guests.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Complete rebranding services</li>
+                    <li><i class="fas fa-check-circle"></i> Website development & SEO</li>
+                    <li><i class="fas fa-check-circle"></i> Social media management</li>
+                    <li><i class="fas fa-check-circle"></i> Reputation management & review generation</li>
+                    <li><i class="fas fa-check-circle"></i> Email marketing & CRM</li>
+                </ul>
+                <a href="contact.html" class="btn btn-primary">Discuss Your Brand →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE 6: MANAGEMENT CONTRACTS -->
+<section class="section section-light">
+    <div class="container">
+        <div class="service-detail reverse">
+            <div class="service-image">
+                <img src="public/Images/management-contracts.jpg" alt="Management Contracts" onerror="this.src='https://via.placeholder.com/600x400?text=Management+Contracts'">
+            </div>
+            <div class="service-content">
+                <div class="service-icon-large">
+                    <i class="fas fa-file-signature"></i>
+                </div>
+                <h3>Management Contracts</h3>
+                <p>Retain ownership while leveraging CIL's professional management expertise. Our long-term management contracts deliver consistent profitability without the day-to-day operational headaches.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Full-service hotel management</li>
+                    <li><i class="fas fa-check-circle"></i> Flexible contract terms</li>
+                    <li><i class="fas fa-check-circle"></i> Performance-based fee structure</li>
+                    <li><i class="fas fa-check-circle"></i> Regular owner reporting</li>
+                    <li><i class="fas fa-check-circle"></i> Asset value enhancement</li>
+                </ul>
+                <a href="hotel-management/apply.html" class="btn btn-outline">Apply for Management →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICE 7: EXIT STRATEGY -->
+<section class="section">
+    <div class="container">
+        <div class="service-detail">
+            <div class="service-image">
+                <img src="public/Images/hotel-exit.jpg" alt="Exit Strategy" onerror="this.src='https://via.placeholder.com/600x400?text=Exit+Strategy'">
+            </div>
+            <div class="service-content">
+                <div class="service-icon-large">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Exit Strategy</h3>
+                <p>When it's time to sell, we maximize your property's value. Our team prepares hotels for market, identifies qualified buyers, and negotiates optimal terms.</p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check-circle"></i> Property valuation & positioning</li>
+                    <li><i class="fas fa-check-circle"></i> Investor outreach & marketing</li>
+                    <li><i class="fas fa-check-circle"></i> Due diligence support</li>
+                    <li><i class="fas fa-check-circle"></i> Transaction negotiation</li>
+                    <li><i class="fas fa-check-circle"></i> Seamless ownership transfer</li>
+                </ul>
+                <a href="for-sale/index.html" class="btn btn-primary">List Your Hotel →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OUR PROCESS -->
+<section class="section section-light">
+    <div class="container">
+        <div class="section-title">
+            <h2>Our Proven Process</h2>
+            <p>A structured approach that delivers consistent results.</p>
+        </div>
+        
+        <div class="process-grid">
+            <div class="process-card">
+                <div class="process-number">1</div>
+                <h4>Assessment</h4>
+                <p>Comprehensive audit of property, operations, and financials to identify opportunities.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">2</div>
+                <h4>Strategy Development</h4>
+                <p>Custom turnaround plan with clear milestones and success metrics.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">3</div>
+                <h4>Implementation</h4>
+                <p>Execute renovations, operational changes, and marketing campaigns.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">4</div>
+                <h4>Monitoring</h4>
+                <p>Continuous performance tracking with regular owner reporting.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">5</div>
+                <h4>Optimization</h4>
+                <p>Ongoing improvements to maximize profitability and asset value.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-number">6</div>
+                <h4>Exit / Growth</h4>
+                <p>Sell at premium or continue profitable operations with CIL management.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING OPTIONS -->
+<section class="section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Flexible Engagement Models</h2>
+            <p>Choose the partnership structure that works for your goals.</p>
+        </div>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Management Contract</h3>
+                    <div class="pricing-price">₦[Amount]<span>/month</span></div>
+                </div>
+                <div class="pricing-body">
+                    <ul>
+                        <li><i class="fas fa-check"></i> Full hotel operations management</li>
+                        <li><i class="fas fa-check"></i> Staff recruitment & training</li>
+                        <li><i class="fas fa-check"></i> Revenue management</li>
+                        <li><i class="fas fa-check"></i> Marketing & branding</li>
+                        <li><i class="fas fa-check"></i> Monthly performance reporting</li>
+                        <li><i class="fas fa-check"></i> 24/7 owner support</li>
+                    </ul>
+                    <a href="hotel-management/apply.html" class="btn btn-primary" style="width: 100%; text-align: center;">Inquire →</a>
+                </div>
+            </div>
+            
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Turnaround Partnership</h3>
+                    <div class="pricing-price">Revenue Share</div>
+                </div>
+                <div class="pricing-body">
+                    <ul>
+                        <li><i class="fas fa-check"></i> Equity investment from CIL</li>
+                        <li><i class="fas fa-check"></i> Full renovation & repositioning</li>
+                        <li><i class="fas fa-check"></i> Professional management team</li>
+                        <li><i class="fas fa-check"></i> Marketing & branding overhaul</li>
+                        <li><i class="fas fa-check"></i> Shared upside through revenue/profit share</li>
+                        <li><i class="fas fa-check"></i> Exit strategy planning</li>
+                    </ul>
+                    <a href="invest/index.html" class="btn btn-primary" style="width: 100%; text-align: center;">Partner With Us →</a>
+                </div>
+            </div>
+            
+            <div class="pricing-card">
+                <div class="pricing-header">
+                    <h3>Advisory Services</h3>
+                    <div class="pricing-price">₦[Amount]<span>/project</span></div>
+                </div>
+                <div class="pricing-body">
+                    <ul>
+                        <li><i class="fas fa-check"></i> Property assessment & valuation</li>
+                        <li><i class="fas fa-check"></i> Operations audit</li>
+                        <li><i class="fas fa-check"></i> Revenue optimization recommendations</li>
+                        <li><i class="fas fa-check"></i> Marketing strategy development</li>
+                        <li><i class="fas fa-check"></i> Staff training programs</li>
+                        <li><i class="fas fa-check"></i> Implementation support</li>
+                    </ul>
+                    <a href="contact.html" class="btn btn-primary" style="width: 100%; text-align: center;">Request Consultation →</a>
+                </div>
+            </div>
+        </div>
+        <div class="pricing-note">
+            * Custom pricing available for multi-property portfolios and long-term partnerships.
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="services-hero" style="padding: 3rem 0;">
+    <div class="container" style="text-align: center;">
+        <h2 style="font-size: 2rem;">Ready to Transform Your Hotel?</h2>
+        <p style="margin-bottom: 2rem;">Let's discuss how CIL can help you achieve your hospitality goals.</p>
+        <a href="hotel-management/apply.html" class="btn btn-outline" style="border-color: white; color: white;">Apply for Management</a>
+        <a href="contact.html" class="btn btn-primary" style="background: #D4AF37; color: #1e293b; margin-left: 1rem;">Contact Us</a>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Hotel Turnaround Services</h3>
+                <p>A Division of Collaborative Investment Ltd. We revive underperforming hotels and restore them to profitability.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="invest/faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Hotel Owners</h4>
+                <ul>
+                    <li><a href="hotel-management/apply.html">Apply for Management</a></li>
+                    <li><a href="workforce/index.html">Hire Staff</a></li>
+                    <li><a href="for-sale/index.html">Sell Your Hotel</a></li>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Investors</h4>
+                <ul>
+                    <li><a href="invest/index.html">Current Opportunities</a></li>
+                    <li><a href="invest/prospectus.html">Prospectus</a></li>
+                    <li><a href="for-sale/index.html">Buy A Hotel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Travelers</h4>
+                <ul>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                    <li><a href="find-hotels.html">Nearby Search</a></li>
+                    <li><a href="certified-hotels.html">CIL Certified Hotels</a></li>
+                    <li><a href="blog.html">Travel Guide</a></li>
+                </ul>
+                <h4 style="margin-top: 1rem;">Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> 0800 CIL HOTEL</li>
+                    <li><i class="fas fa-envelope"></i> hotels@cilholding.ng</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Hotel Turnaround Services — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="legal/privacy.html">Privacy Policy</a> | <a href="legal/terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    // Close mobile menu on window resize
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+</script>
+</body>
+</html>

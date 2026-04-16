@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Hotel – Hotel Owner Dashboard | CIL Hotel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #1e293b; background: #f8fafc; }
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background: white; border-right: 1px solid #e2e8f0; position: fixed; height: 100vh; overflow-y: auto; padding: 2rem 0; }
+        .sidebar-header { padding: 0 1.5rem 1.5rem; border-bottom: 1px solid #e2e8f0; }
+        .sidebar-header .logo { display: flex; align-items: center; gap: 0.75rem; }
+        .sidebar-header .logo-img { width: 40px; height: 40px; object-fit: contain; }
+        .sidebar-header .logo-text { font-size: 1.2rem; font-weight: 700; color: #7C2D2D; }
+        .user-info { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+        .user-avatar { width: 50px; height: 50px; background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin-bottom: 0.75rem; }
+        .user-name { font-weight: 700; color: #0f2b5e; }
+        .user-email { font-size: 0.75rem; color: #64748b; }
+        .sidebar-menu { list-style: none; padding: 0 1rem; }
+        .sidebar-menu li { margin-bottom: 0.25rem; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; color: #475569; text-decoration: none; border-radius: 12px; transition: all 0.3s; }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: #fef3c7; color: #7C2D2D; }
+        .sidebar-menu a i { width: 20px; }
+        .main-content { flex: 1; margin-left: 280px; padding: 2rem; }
+        .page-header { margin-bottom: 2rem; }
+        .page-header h1 { font-size: 1.8rem; color: #0f2b5e; }
+        .card { background: white; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 1.5rem; }
+        .card-header { padding: 1.5rem; border-bottom: 1px solid #e2e8f0; }
+        .card-header h3 { color: #0f2b5e; }
+        .card-body { padding: 1.5rem; }
+        .btn { padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; text-decoration: none; display: inline-block; cursor: pointer; border: none; }
+        .btn-primary { background: #7C2D2D; color: white; }
+        .btn-outline { border: 1px solid #7C2D2D; color: #7C2D2D; background: transparent; }
+        .form-group { margin-bottom: 1rem; }
+        .form-label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; }
+        .form-control { width: 100%; padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px; font-family: 'Inter', sans-serif; }
+        @media (max-width: 768px) { .sidebar { display: none; } .main-content { margin-left: 0; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header"><div class="logo"><img src="../public/Images/logo.jpg" alt="CIL Hotel" class="logo-img"><span class="logo-text">CIL Hotel</span></div>
+            <div class="user-info"><div class="user-avatar"><i class="fas fa-building"></i></div><div class="user-name" id="userName">Chidi Okonkwo</div><div class="user-email">hotelowner@example.com</div></div></div>
+            <ul class="sidebar-menu">
+                <li><a href="hotelowner-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="hotelowner-performance.html"><i class="fas fa-chart-line"></i> Performance</a></li>
+                <li><a href="hotelowner-staff.html"><i class="fas fa-users"></i> Staff Management</a></li>
+                <li><a href="hotelowner-inspections.html"><i class="fas fa-clipboard-list"></i> Inspections</a></li>
+                <li><a href="hotelowner-reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+                <li><a href="hotelowner-financials.html"><i class="fas fa-chart-pie"></i> Financials</a></li>
+                <li><a href="hotelowner-loans.html"><i class="fas fa-hand-holding-usd"></i> CIL Loans</a></li>
+                <li><a href="hotelowner-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="hotelowner-salehotel.html" class="active"><i class="fas fa-tag"></i> Sell Hotel</a></li>
+                <li><a href="../index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <div class="page-header"><h1>Sell Your Hotel</h1><p style="color: #64748b;">Get a fair valuation and connect with qualified buyers</p></div>
+            <div class="card"><div class="card-header"><h3>Hotel Valuation</h3></div><div class="card-body"><div style="background: #f8fafc; padding: 1rem; border-radius: 12px; margin-bottom: 1rem;"><p><strong>Estimated Market Value:</strong> ₦850,000,000 - ₦950,000,000</p><p><strong>Based on:</strong> ₦112.5M annual revenue, 78% occupancy, prime location</p></div><a href="#" class="btn btn-outline" onclick="alert('Request submitted. A CIL valuation expert will contact you within 48 hours.')">Request Professional Valuation</a></div></div>
+            <div class="card"><div class="card-header"><h3>List Your Hotel for Sale</h3></div><div class="card-body">
+                <form onsubmit="event.preventDefault(); alert('Your hotel has been submitted for listing. CIL will review and contact you within 24 hours.')">
+                    <div class="form-group"><label class="form-label">Asking Price (₦)</label><input type="number" class="form-control" placeholder="Enter your asking price" required></div>
+                    <div class="form-group"><label class="form-label">Reason for Selling</label><select class="form-control"><option>Retirement</option><option>Relocation</option><option>Other Investment</option><option>Health Reasons</option><option>Other</option></select></div>
+                    <div class="form-group"><label class="form-label">Additional Notes</label><textarea class="form-control" rows="3" placeholder="Any additional information for potential buyers"></textarea></div>
+                    <button type="submit" class="btn btn-primary">Submit Listing</button>
+                </form>
+            </div></div>
+            <div class="card"><div class="card-header"><h3>Sell Directly to CIL</h3></div><div class="card-body"><p>CIL is actively acquiring hotels across Nigeria. Get a fast, fair offer with a quick closing process.</p><a href="../for-sale/index.html" class="btn btn-primary" style="margin-top: 1rem;">Request Offer from CIL →</a></div></div>
+        </main>
+    </div>
+    <script>function loadUserData(){const user=JSON.parse(localStorage.getItem('cil_user')||'{}');if(user.firstName)document.getElementById('userName').textContent=`${user.firstName} ${user.lastName||''}`;}loadUserData();</script>
+</body>
+</html>

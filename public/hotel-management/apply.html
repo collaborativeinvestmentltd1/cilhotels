@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Hotel Management – CIL Hotel Turnaround Services</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.5rem;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #7C2D2D;
+            display: block;
+            letter-spacing: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+        
+        .nav-links > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover,
+        .nav-links > a.active {
+            color: #7C2D2D;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #7C2D2D;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #7C2D2D;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #6B2626 0%, #8A4133 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 45, 45, 0.2);
+        }
+        
+        .btn-outline {
+            border: 2px solid #7C2D2D;
+            color: #7C2D2D;
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: #7C2D2D;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7C2D2D;
+        }
+        
+        /* Page Hero */
+        .page-hero {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .page-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .page-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* Form Container */
+        .form-container {
+            max-width: 900px;
+            margin: -2rem auto 4rem;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .form-header {
+            background: #f8fafc;
+            padding: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .form-header h2 {
+            color: #7C2D2D;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .form-header p {
+            color: #64748b;
+        }
+        
+        .form-body {
+            padding: 2rem;
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .form-section h3 {
+            font-size: 1.2rem;
+            color: #7C2D2D;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .form-section h3 i {
+            color: #D4AF37;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.9rem;
+        }
+        
+        .form-label i {
+            color: #7C2D2D;
+            margin-right: 0.3rem;
+        }
+        
+        .required::after {
+            content: '*';
+            color: #ef4444;
+            margin-left: 0.25rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #7C2D2D;
+            box-shadow: 0 0 0 3px rgba(124, 45, 45, 0.1);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .file-upload {
+            border: 2px dashed #cbd5e1;
+            padding: 1.5rem;
+            text-align: center;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .file-upload:hover {
+            border-color: #7C2D2D;
+            background: #fff7ed;
+        }
+        
+        .file-upload i {
+            font-size: 2rem;
+            color: #94a3b8;
+            margin-bottom: 0.5rem;
+        }
+        
+        .file-upload p {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .file-info {
+            display: none;
+            background: #f0fdf4;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-top: 0.75rem;
+            color: #166534;
+            font-size: 0.85rem;
+        }
+        
+        /* Fee Summary */
+        .fee-summary {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .fee-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .fee-item:last-child {
+            border-bottom: none;
+        }
+        
+        .fee-total {
+            font-weight: 700;
+            color: #7C2D2D;
+            font-size: 1.1rem;
+        }
+        
+        .fee-note {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: #fef9c3;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #854d0e;
+        }
+        
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+        
+        .checkbox-group input {
+            width: 1.2rem;
+            height: 1.2rem;
+            accent-color: #7C2D2D;
+        }
+        
+        /* Submit Button */
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 45, 45, 0.3);
+        }
+        
+        .security-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #64748b;
+            font-size: 0.8rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0b1f3a;
+            color: #94a3b8;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #D4AF37;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #D4AF37;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e3a5f;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../public/Images/logo.jpg" alt="CIL Hotel Turnaround Services" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL Hotel</span>
+                        <span class="logo-sub">Turnaround Services</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../services.html">Services</a>
+                
+                <!-- Hotels Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Hotels <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="apply.html" class="active">Apply For Management</a>
+                        <a href="../for-sale/index.html">Sell Your Hotel</a>
+                        <a href="../find-hotels.html">Find Nearby Hotels</a>
+                    </div>
+                </div>
+                
+                <!-- Invest Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Invest <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../invest/index.html">Opportunities</a>
+                        <a href="../invest/prospectus.html">Prospectus</a>
+                        <a href="../invest/faq.html">FAQ</a>
+                    </div>
+                </div>
+                
+                <a href="../workforce/index.html">Workforce</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../contact.html">Contact</a>
+                
+                <!-- Portal Dropdown -->
+                <div class="dropdown">
+                    <a href="#"><i class="fas fa-user-circle"></i> Portal <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../portal/register.html"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="../portal/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="container">
+        <h1>Apply for Hotel Management</h1>
+        <p>Have an underperforming hotel? Let CIL take over and restore profitability. Fill out the form below to start the process.</p>
+    </div>
+</section>
+
+<!-- APPLICATION FORM -->
+<div class="container">
+    <div class="form-container">
+        <div class="form-header">
+            <h2>Hotel Management Application</h2>
+            <p>Please complete all sections. A CIL representative will contact you within 48 hours.</p>
+        </div>
+        
+        <div class="form-body">
+            <form id="hotelApplicationForm" onsubmit="submitApplication(event)">
+                <!-- Section 1: Hotel Information -->
+                <div class="form-section">
+                    <h3><i class="fas fa-building"></i> Hotel Information</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Hotel Name</label>
+                        <input type="text" class="form-control" id="hotelName" placeholder="e.g., The Victoria Hotel" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label required">Hotel Address</label>
+                        <input type="text" class="form-control" id="hotelAddress" placeholder="Full address" required>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">City/Area</label>
+                            <input type="text" class="form-control" id="hotelCity" placeholder="e.g., Victoria Island, Ikeja" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">State</label>
+                            <select class="form-control" id="hotelState" required>
+                                <option value="">Select State</option>
+                                <option value="Lagos">Lagos</option>
+                                <option value="Abuja">Abuja</option>
+                                <option value="Ogun">Ogun</option>
+                                <option value="Oyo">Oyo</option>
+                                <option value="Rivers">Rivers</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">Number of Rooms</label>
+                            <input type="number" class="form-control" id="roomCount" placeholder="e.g., 25" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Year Established</label>
+                            <input type="text" class="form-control" id="yearEstablished" placeholder="e.g., 2010">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">Current Occupancy Rate (%)</label>
+                            <input type="number" class="form-control" id="occupancy" placeholder="e.g., 35" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Average Daily Rate (₦)</label>
+                            <input type="text" class="form-control" id="adr" placeholder="e.g., 25000">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Hotel Category</label>
+                        <select class="form-control" id="hotelCategory">
+                            <option value="">Select category</option>
+                            <option value="boutique">Boutique Hotel</option>
+                            <option value="business">Business Hotel</option>
+                            <option value="lifestyle">Lifestyle Hotel</option>
+                            <option value="resort">Resort</option>
+                            <option value="serviced">Serviced Apartments</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Section 2: Owner Information -->
+                <div class="form-section">
+                    <h3><i class="fas fa-user-circle"></i> Owner Information</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">Owner Full Name</label>
+                            <input type="text" class="form-control" id="ownerName" placeholder="Full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required">Owner Email</label>
+                            <input type="email" class="form-control" id="ownerEmail" placeholder="email@example.com" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required">Phone Number</label>
+                            <div style="display: flex;">
+                                <span style="background: #f1f5f9; padding: 0.75rem 1rem; border-radius: 12px 0 0 12px; border: 1px solid #e2e8f0; border-right: none;">+234</span>
+                                <input type="tel" class="form-control" id="ownerPhone" style="border-radius: 0 12px 12px 0;" placeholder="800 000 0000" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Alternate Phone</label>
+                            <input type="tel" class="form-control" id="ownerPhoneAlt" placeholder="Optional">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Preferred Contact Method</label>
+                        <select class="form-control" id="contactMethod">
+                            <option value="email">Email</option>
+                            <option value="phone">Phone</option>
+                            <option value="whatsapp">WhatsApp</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Section 3: Current Operations -->
+                <div class="form-section">
+                    <h3><i class="fas fa-chart-line"></i> Current Operations</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Current Management Structure</label>
+                        <textarea class="form-control" rows="2" placeholder="Describe how the hotel is currently managed (self-managed, management company, etc.)"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Key Challenges</label>
+                        <textarea class="form-control" rows="3" placeholder="What are the main challenges your hotel is facing? (e.g., low occupancy, high costs, maintenance issues, staff problems)" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Current Staff Count</label>
+                            <input type="number" class="form-control" id="staffCount" placeholder="Number of employees">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Has the hotel had previous management?</label>
+                            <select class="form-control" id="previousManagement">
+                                <option value="">Select</option>
+                                <option value="yes">Yes</option>
+                                <option value="no">No</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 4: Documents & Photos -->
+                <div class="form-section">
+                    <h3><i class="fas fa-upload"></i> Documents & Photos</h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Proof of Ownership</label>
+                        <div class="file-upload" onclick="document.getElementById('ownershipDoc').click()">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload Certificate of Occupancy, Deed of Assignment, or Purchase Receipt</p>
+                            <small>PDF, JPG, PNG (Max 10MB)</small>
+                            <input type="file" id="ownershipDoc" style="display: none;" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileUpload(this, 'ownershipInfo')">
+                        </div>
+                        <div class="file-info" id="ownershipInfo">
+                            <i class="fas fa-check-circle"></i> Document uploaded
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Hotel Photos (Exterior & Interior)</label>
+                        <div class="file-upload" onclick="document.getElementById('hotelPhotos').click()">
+                            <i class="fas fa-images"></i>
+                            <p>Click to upload photos (at least 5 recommended)</p>
+                            <small>JPG, PNG (Max 5MB each)</small>
+                            <input type="file" id="hotelPhotos" style="display: none;" accept=".jpg,.jpeg,.png" multiple onchange="handleFileUpload(this, 'photosInfo')">
+                        </div>
+                        <div class="file-info" id="photosInfo">
+                            <i class="fas fa-check-circle"></i> Photos uploaded
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Financial Statements (Optional)</label>
+                        <div class="file-upload" onclick="document.getElementById('financialDocs').click()">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                            <p>Upload recent financial statements (P&L, balance sheet)</p>
+                            <small>PDF, Excel (Max 10MB)</small>
+                            <input type="file" id="financialDocs" style="display: none;" accept=".pdf,.xlsx,.xls" onchange="handleFileUpload(this, 'financialInfo')">
+                        </div>
+                        <div class="file-info" id="financialInfo">
+                            <i class="fas fa-check-circle"></i> Document uploaded
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Section 5: Fee Summary -->
+                <div class="fee-summary">
+                    <h3 style="color: #7C2D2D; margin-bottom: 1rem;">Application Fee</h3>
+                    <div class="fee-item">
+                        <span>Hotel Management Application Fee</span>
+                        <span style="font-weight: 600;">₦25,000</span>
+                    </div>
+                    <div class="fee-item fee-total">
+                        <span>Total Due</span>
+                        <span>₦25,000</span>
+                    </div>
+                    <div class="fee-note">
+                        <i class="fas fa-info-circle"></i> This one-time fee covers property inspection and assessment. Once verified, your hotel will be listed under CIL management.
+                    </div>
+                </div>
+                
+                <!-- Section 6: Terms Agreement -->
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agreeTerms" required>
+                    <label for="agreeTerms">I confirm that I am the legal owner or authorized representative of this property. I agree to the <a href="#" style="color: #7C2D2D;">Management Terms</a> and understand the ₦25,000 application fee is required to process this application.</label>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="agreeInspection" required>
+                    <label for="agreeInspection">I authorize CIL to conduct a property inspection and assessment after payment confirmation.</label>
+                </div>
+                
+                <button type="submit" class="btn-submit">Pay ₦25,000 & Submit Application</button>
+                
+                <div class="security-note">
+                    <i class="fas fa-lock"></i> Your information is secure. A CIL representative will contact you within 48 hours to schedule an inspection.
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Hotel Turnaround Services</h3>
+                <p>A Division of Collaborative Investment Ltd. We revive underperforming hotels and restore them to profitability.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../services.html">Services</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                    <li><a href="../blog.html">Blog</a></li>
+                    <li><a href="../invest/faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Hotel Owners</h4>
+                <ul>
+                    <li><a href="apply.html">Apply for Management</a></li>
+                    <li><a href="../workforce/index.html">Hire Staff</a></li>
+                    <li><a href="../for-sale/index.html">Sell Your Hotel</a></li>
+                    <li><a href="../find-hotels.html">Find Hotels</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Investors</h4>
+                <ul>
+                    <li><a href="../invest/index.html">Current Opportunities</a></li>
+                    <li><a href="../invest/prospectus.html">Prospectus</a></li>
+                    <li><a href="../for-sale/index.html">Buy A Hotel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Travelers</h4>
+                <ul>
+                    <li><a href="../find-hotels.html">Find Hotels</a></li>
+                    <li><a href="../find-hotels.html">Nearby Search</a></li>
+                    <li><a href="../certified-hotels.html">CIL Certified Hotels</a></li>
+                    <li><a href="../blog.html">Travel Guide</a></li>
+                </ul>
+                <h4 style="margin-top: 1rem;">Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> 0800 CIL HOTEL</li>
+                    <li><i class="fas fa-envelope"></i> hotels@cilholding.ng</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Hotel Turnaround Services — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="../legal/privacy.html">Privacy Policy</a> | <a href="../legal/terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+    
+    function handleFileUpload(input, infoId) {
+        const infoDiv = document.getElementById(infoId);
+        if (input.files.length > 0) {
+            infoDiv.style.display = 'block';
+        } else {
+            infoDiv.style.display = 'none';
+        }
+    }
+    
+    function submitApplication(event) {
+        event.preventDefault();
+        
+        const hotelName = document.getElementById('hotelName').value;
+        const ownerName = document.getElementById('ownerName').value;
+        const ownerEmail = document.getElementById('ownerEmail').value;
+        
+        if (!hotelName || !ownerName || !ownerEmail) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+        
+        if (!document.getElementById('agreeTerms').checked) {
+            alert('Please agree to the Terms & Conditions.');
+            return;
+        }
+        
+        if (!document.getElementById('agreeInspection').checked) {
+            alert('Please authorize the property inspection.');
+            return;
+        }
+        
+        alert(`✅ Application submitted successfully!\n\nHotel: ${hotelName}\nOwner: ${ownerName}\nEmail: ${ownerEmail}\n\nApplication Fee: ₦25,000\n\nA CIL representative will contact you within 48 hours to confirm payment and schedule a property inspection.\n\nOnce verified, your hotel will be listed under CIL management.\n\nReference: CIL-HOTEL-${Date.now().toString().slice(-6)}`);
+    }
+</script>
+</body>
+</html>

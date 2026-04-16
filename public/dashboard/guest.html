@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guest Dashboard – CIL Hotel Turnaround Services</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places&callback=initMap" async defer></script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background: #f8fafc;
+        }
+        
+        .dashboard-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid #e2e8f0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 2rem 0;
+        }
+        
+        .sidebar-header {
+            padding: 0 1.5rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 1.5rem;
+        }
+        
+        .sidebar-header .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .sidebar-header .logo-img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+        
+        .sidebar-header .logo-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #7C2D2D;
+        }
+        
+        .user-info {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .user-name {
+            font-weight: 700;
+            color: #0f2b5e;
+            margin-bottom: 0.25rem;
+        }
+        
+        .user-email {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0 1rem;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 0.25rem;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1rem;
+            color: #475569;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: #fef3c7;
+            color: #7C2D2D;
+        }
+        
+        .sidebar-menu a i {
+            width: 20px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+        
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-header h1 {
+            font-size: 1.8rem;
+            color: #0f2b5e;
+            margin-bottom: 0.25rem;
+        }
+        
+        /* Location Search Bar */
+        .location-search {
+            background: white;
+            border-radius: 60px;
+            padding: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .location-input-group {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+        }
+        
+        .location-input-group i {
+            color: #7C2D2D;
+            margin-right: 0.5rem;
+        }
+        
+        .location-input {
+            flex: 1;
+            border: none;
+            background: none;
+            padding: 0.75rem 0;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .btn-locate, .btn-search {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-locate {
+            background: #f1f5f9;
+            border: none;
+        }
+        
+        .btn-locate:hover {
+            background: #e2e8f0;
+        }
+        
+        .btn-search {
+            background: #7C2D2D;
+            color: white;
+            border: none;
+        }
+        
+        .btn-search:hover {
+            background: #9B4B3C;
+            transform: translateY(-2px);
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #7C2D2D;
+        }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        /* Filters */
+        .filters-section {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .filters-title {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #7C2D2D;
+        }
+        
+        .filter-group {
+            margin-bottom: 1rem;
+        }
+        
+        .filter-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 0.25rem;
+        }
+        
+        .filter-select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .filter-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+        
+        /* Map & Results */
+        .map-results-wrapper {
+            display: flex;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .map-container {
+            flex: 2;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            position: sticky;
+            top: 20px;
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .results-container {
+            flex: 1;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        
+        .results-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .results-container::-webkit-scrollbar-track {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+        
+        .results-container::-webkit-scrollbar-thumb {
+            background: #7C2D2D;
+            border-radius: 10px;
+        }
+        
+        /* Hotel Cards */
+        .hotel-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .hotel-card:hover {
+            transform: translateX(5px);
+            border-color: #7C2D2D;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .hotel-card.featured {
+            border-left: 4px solid #D4AF37;
+        }
+        
+        .hotel-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #7C2D2D;
+            margin-bottom: 0.25rem;
+        }
+        
+        .hotel-distance {
+            font-size: 0.7rem;
+            color: #10b981;
+            margin-bottom: 0.25rem;
+        }
+        
+        .hotel-location {
+            font-size: 0.75rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hotel-price {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        
+        .hotel-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 0.5rem 0;
+        }
+        
+        .stars {
+            color: #f59e0b;
+            font-size: 0.7rem;
+        }
+        
+        .badge {
+            font-size: 0.6rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .badge-cil {
+            background: #7C2D2D;
+            color: white;
+        }
+        
+        .btn-book {
+            width: 100%;
+            background: #7C2D2D;
+            color: white;
+            border: none;
+            padding: 0.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-book:hover {
+            background: #9B4B3C;
+        }
+        
+        /* Booking Card */
+        .booking-card {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .booking-header {
+            padding: 1rem 1.5rem;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .booking-header h3 {
+            color: #7C2D2D;
+        }
+        
+        .booking-body {
+            padding: 1.5rem;
+        }
+        
+        .booking-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .booking-detail {
+            background: #f8fafc;
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+        
+        .booking-label {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+        
+        .booking-value {
+            font-weight: 600;
+            color: #0f2b5e;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .status-confirmed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status-completed {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .btn-outline {
+            border: 1px solid #7C2D2D;
+            color: #7C2D2D;
+            background: transparent;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+        }
+        
+        .btn-outline:hover {
+            background: #7C2D2D;
+            color: white;
+        }
+        
+        .btn-primary {
+            background: #7C2D2D;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: #9B4B3C;
+        }
+        
+        .loading, .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+        }
+        
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .map-results-wrapper {
+                flex-direction: column;
+            }
+            .map-container {
+                position: relative;
+                top: 0;
+                height: 350px;
+            }
+            .filter-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 0;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .filter-row {
+                grid-template-columns: 1fr;
+            }
+            .location-search {
+                flex-direction: column;
+                border-radius: 24px;
+            }
+            .location-input-group {
+                width: 100%;
+            }
+            .btn-search, .btn-locate {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="../public/Images/logo.jpg" alt="CIL Hotel" class="logo-img">
+                    <span class="logo-text">CIL Hotel</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-name" id="userName">Chidi Okonkwo</div>
+                    <div class="user-email" id="userEmail">chidi@example.com</div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="guest.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="guest-booking.html"><i class="fas fa-calendar-alt"></i> My Bookings</a></li>
+                <li><a href="guest-favourite.html"><i class="fas fa-heart"></i> Favorites</a></li>
+                <li><a href="guest-payments.html"><i class="fas fa-credit-card"></i> Payments</a></li>
+                <li><a href="guest-profile.html"><i class="fas fa-user-cog"></i> Profile</a></li>
+                <li><a href="../index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+        
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h1>Welcome back, <span id="welcomeName">Chidi</span></h1>
+                <p style="color: #64748b;">Find and book hotels near you, manage your stays, and discover great deals.</p>
+            </div>
+            
+            <!-- Location Search Bar -->
+            <div class="location-search">
+                <div class="location-input-group">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <input type="text" id="locationInput" class="location-input" placeholder="Enter city, address, or landmark..." value="Lagos, Nigeria">
+                </div>
+                <button class="btn-locate" onclick="getCurrentLocation()">
+                    <i class="fas fa-location-dot"></i> Use My Location
+                </button>
+                <button class="btn-search" onclick="searchHotels()">
+                    <i class="fas fa-search"></i> Find Hotels
+                </button>
+            </div>
+            
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="nearbyCount">0</div>
+                    <div class="stat-label">Hotels Nearby</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="avgRating">0</div>
+                    <div class="stat-label">Avg. Rating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="bestPrice">₦0</div>
+                    <div class="stat-label">Best Price Tonight</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="cilCount">0</div>
+                    <div class="stat-label">CIL Certified</div>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filters-section">
+                <div class="filters-title"><i class="fas fa-sliders-h"></i> Filter Results</div>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Price Range</label>
+                        <select id="priceFilter" class="filter-select" onchange="applyFilters()">
+                            <option value="all">All Prices</option>
+                            <option value="budget">Budget (Under ₦25k)</option>
+                            <option value="mid">Mid (₦25k - ₦50k)</option>
+                            <option value="luxury">Luxury (₦50k+)</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Rating</label>
+                        <select id="ratingFilter" class="filter-select" onchange="applyFilters()">
+                            <option value="all">Any Rating</option>
+                            <option value="4">4★ & Up</option>
+                            <option value="4.5">4.5★ & Up</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Distance</label>
+                        <select id="distanceFilter" class="filter-select" onchange="applyFilters()">
+                            <option value="all">Any Distance</option>
+                            <option value="5">Within 5 km</option>
+                            <option value="10">Within 10 km</option>
+                            <option value="20">Within 20 km</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Hotel Type</label>
+                        <select id="typeFilter" class="filter-select" onchange="applyFilters()">
+                            <option value="all">All Hotels</option>
+                            <option value="cil">CIL Certified Only</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map & Results -->
+            <div class="map-results-wrapper">
+                <div class="map-container">
+                    <div id="map"></div>
+                </div>
+                <div class="results-container" id="resultsContainer">
+                    <div class="loading"><i class="fas fa-spinner fa-pulse"></i> Loading nearby hotels...</div>
+                </div>
+            </div>
+            
+            <!-- Upcoming Booking -->
+            <div class="booking-card">
+                <div class="booking-header">
+                    <h3>Upcoming Stay</h3>
+                    <span class="status-badge status-confirmed">Confirmed</span>
+                </div>
+                <div class="booking-body">
+                    <div class="booking-details">
+                        <div class="booking-detail">
+                            <div class="booking-label">Hotel</div>
+                            <div class="booking-value">The Victoria Hotel</div>
+                        </div>
+                        <div class="booking-detail">
+                            <div class="booking-label">Check-in</div>
+                            <div class="booking-value">March 25, 2026</div>
+                        </div>
+                        <div class="booking-detail">
+                            <div class="booking-label">Check-out</div>
+                            <div class="booking-value">March 28, 2026</div>
+                        </div>
+                        <div class="booking-detail">
+                            <div class="booking-label">Room Type</div>
+                            <div class="booking-value">Deluxe Suite</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                        <a href="#" class="btn-primary">View Details</a>
+                        <a href="#" class="btn-outline">Contact Hotel</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Bookings -->
+            <div class="booking-card">
+                <div class="booking-header">
+                    <h3>Recent Stays</h3>
+                    <a href="#" style="color: #7C2D2D; text-decoration: none;">View All</a>
+                </div>
+                <div class="booking-body">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid #e2e8f0;">
+                        <div>
+                            <div style="font-weight: 600;">The Victoria Hotel</div>
+                            <div style="font-size: 0.75rem; color: #64748b;">Feb 10-12, 2026</div>
+                        </div>
+                        <span class="status-badge status-completed">Completed</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0;">
+                        <div>
+                            <div style="font-weight: 600;">Ikeja Grand Hotel</div>
+                            <div style="font-size: 0.75rem; color: #64748b;">Jan 5-7, 2026</div>
+                        </div>
+                        <span class="status-badge status-completed">Completed</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // Sample Hotel Database
+        const hotelsDatabase = [
+            { id: 1, name: "The Victoria Hotel", lat: 6.4304, lng: 3.4194, address: "Victoria Island, Lagos", priceRange: "luxury", price: 65000, rating: 4.8, cilManaged: true },
+            { id: 2, name: "Harbor Lights Resort", lat: 6.4404, lng: 3.4294, address: "Lekki Phase 1, Lagos", priceRange: "luxury", price: 75000, rating: 4.6, cilManaged: true },
+            { id: 3, name: "Ikeja Grand Hotel", lat: 6.6018, lng: 3.3515, address: "Ikeja, Lagos", priceRange: "mid", price: 35000, rating: 4.3, cilManaged: true },
+            { id: 4, name: "Sunset Beach Hotel", lat: 6.4204, lng: 3.4094, address: "Lekki, Lagos", priceRange: "luxury", price: 85000, rating: 4.5, cilManaged: false },
+            { id: 5, name: "City Center Suites", lat: 6.4504, lng: 3.3994, address: "Marina, Lagos", priceRange: "budget", price: 18000, rating: 3.9, cilManaged: false },
+            { id: 6, name: "Airport View Hotel", lat: 6.5818, lng: 3.3215, address: "Airport Road, Lagos", priceRange: "budget", price: 15000, rating: 3.8, cilManaged: false },
+            { id: 7, name: "Grand Oak Hotel", lat: 6.4704, lng: 3.3894, address: "Surulere, Lagos", priceRange: "mid", price: 28000, rating: 4.1, cilManaged: false },
+            { id: 8, name: "Lekki Beach Resort", lat: 6.4454, lng: 3.4394, address: "Lekki, Lagos", priceRange: "luxury", price: 95000, rating: 4.7, cilManaged: true },
+            { id: 9, name: "Abuja City Hotel", lat: 9.0765, lng: 7.3986, address: "Central Abuja", priceRange: "mid", price: 40000, rating: 4.2, cilManaged: true },
+            { id: 10, name: "Port Harcourt Plaza", lat: 4.8156, lng: 7.0498, address: "GRA, Port Harcourt", priceRange: "mid", price: 30000, rating: 4.0, cilManaged: false }
+        ];
+        
+        let map;
+        let markers = [];
+        let currentLocation = { lat: 6.5244, lng: 3.3792 };
+        let currentHotels = [];
+        
+        // Calculate distance
+        function calculateDistance(lat1, lng1, lat2, lng2) {
+            const R = 6371;
+            const dLat = (lat2 - lat1) * Math.PI / 180;
+            const dLng = (lng2 - lng1) * Math.PI / 180;
+            const a = Math.sin(dLat/2) * Math.sin(dLat/2) +
+                      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                      Math.sin(dLng/2) * Math.sin(dLng/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            return R * c;
+        }
+        
+        // Get nearby hotels
+        function getNearbyHotels(lat, lng, maxDistance = 50) {
+            return hotelsDatabase.map(hotel => {
+                const distance = calculateDistance(lat, lng, hotel.lat, hotel.lng);
+                return { ...hotel, distance: distance.toFixed(1) };
+            }).filter(hotel => hotel.distance <= maxDistance)
+              .sort((a, b) => a.distance - b.distance);
+        }
+        
+        // Update stats
+        function updateStats(hotels) {
+            document.getElementById('nearbyCount').textContent = hotels.length;
+            const avgRating = hotels.length > 0 ? (hotels.reduce((s, h) => s + h.rating, 0) / hotels.length).toFixed(1) : 0;
+            document.getElementById('avgRating').textContent = avgRating;
+            const bestPrice = hotels.length > 0 ? Math.min(...hotels.map(h => h.price)) : 0;
+            document.getElementById('bestPrice').textContent = `₦${bestPrice.toLocaleString()}`;
+            const cilCount = hotels.filter(h => h.cilManaged).length;
+            document.getElementById('cilCount').textContent = cilCount;
+        }
+        
+        // Apply filters
+        function applyFilters() {
+            if (!currentHotels.length) return;
+            
+            const priceFilter = document.getElementById('priceFilter').value;
+            const ratingFilter = document.getElementById('ratingFilter').value;
+            const distanceFilter = document.getElementById('distanceFilter').value;
+            const typeFilter = document.getElementById('typeFilter').value;
+            
+            let filtered = [...currentHotels];
+            
+            if (priceFilter !== 'all') filtered = filtered.filter(h => h.priceRange === priceFilter);
+            if (ratingFilter !== 'all') filtered = filtered.filter(h => h.rating >= parseFloat(ratingFilter));
+            if (distanceFilter !== 'all') filtered = filtered.filter(h => parseFloat(h.distance) <= parseFloat(distanceFilter));
+            if (typeFilter === 'cil') filtered = filtered.filter(h => h.cilManaged === true);
+            
+            displayResults(filtered);
+            updateMapMarkers(filtered);
+            updateStats(filtered);
+        }
+        
+        // Display results
+        function displayResults(hotels) {
+            const container = document.getElementById('resultsContainer');
+            
+            if (hotels.length === 0) {
+                container.innerHTML = '<div class="no-results"><i class="fas fa-hotel"></i><p>No hotels found matching your criteria.</p><p style="margin-top: 0.5rem;">Try adjusting your filters or search in a different area.</p></div>';
+                return;
+            }
+            
+            container.innerHTML = hotels.map(hotel => {
+                const stars = '★'.repeat(Math.floor(hotel.rating)) + '☆'.repeat(5 - Math.floor(hotel.rating));
+                const cilBadge = hotel.cilManaged ? '<span class="badge badge-cil" style="margin-left: 0.5rem;"><i class="fas fa-certificate"></i> CIL Certified</span>' : '';
+                const distanceText = parseFloat(hotel.distance) < 1 ? `${(hotel.distance * 1000).toFixed(0)}m away` : `${hotel.distance} km away`;
+                
+                return `
+                    <div class="hotel-card ${hotel.cilManaged ? 'featured' : ''}" onclick="centerOnHotel(${hotel.lat}, ${hotel.lng})">
+                        <div class="hotel-name">${hotel.name}${cilBadge}</div>
+                        <div class="hotel-distance"><i class="fas fa-location-dot"></i> ${distanceText}</div>
+                        <div class="hotel-location"><i class="fas fa-map-marker-alt"></i> ${hotel.address}</div>
+                        <div class="hotel-price">₦${hotel.price.toLocaleString()} <span style="font-size:0.7rem;">/ night</span></div>
+                        <div class="hotel-rating"><div class="stars">${stars}</div><span style="font-size:0.7rem;">(${hotel.rating})</span></div>
+                        <button class="btn-book" onclick="event.stopPropagation(); bookHotel('${hotel.name}', ${hotel.price})">Book Now</button>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // Update map markers
+        function updateMapMarkers(hotels) {
+            markers.forEach(m => m.setMap(null));
+            markers = [];
+            
+            hotels.forEach(hotel => {
+                const iconUrl = hotel.cilManaged ? 'https://maps.google.com/mapfiles/ms/icons/green-dot.png' : 'https://maps.google.com/mapfiles/ms/icons/red-dot.png';
+                const marker = new google.maps.Marker({
+                    position: { lat: hotel.lat, lng: hotel.lng },
+                    map: map,
+                    title: hotel.name,
+                    icon: { url: iconUrl, scaledSize: new google.maps.Size(32, 32) }
+                });
+                
+                const infoWindow = new google.maps.InfoWindow({
+                    content: `<div style="padding: 8px;"><strong>${hotel.name}</strong><br>${hotel.address}<br>⭐ ${hotel.rating}<br>₦${hotel.price.toLocaleString()}/night<br><button onclick="bookHotel('${hotel.name}', ${hotel.price})" style="margin-top:5px; padding:4px 12px; background:#7C2D2D; color:white; border:none; border-radius:6px;">Book Now</button></div>`
+                });
+                
+                marker.addListener('click', () => infoWindow.open(map, marker));
+                markers.push(marker);
+            });
+        }
+        
+        function centerOnHotel(lat, lng) {
+            map.setCenter({ lat, lng });
+            map.setZoom(16);
+        }
+        
+        function bookHotel(hotelName, price) {
+            alert(`📅 Booking: ${hotelName}\n\nPrice: ₦${price.toLocaleString()}/night\n\nTo complete your booking, please sign in or create an account.\n\nRedirecting to login...`);
+            window.location.href = '../portal/login.html';
+        }
+        
+        function searchHotels() {
+            const locationInput = document.getElementById('locationInput').value;
+            if (locationInput.toLowerCase().includes('abuja')) currentLocation = { lat: 9.0765, lng: 7.3986 };
+            else if (locationInput.toLowerCase().includes('portharcourt') || locationInput.toLowerCase().includes('port harcourt')) currentLocation = { lat: 4.8156, lng: 7.0498 };
+            else currentLocation = { lat: 6.5244, lng: 3.3792 };
+            
+            map.setCenter(currentLocation);
+            map.setZoom(12);
+            currentHotels = getNearbyHotels(currentLocation.lat, currentLocation.lng);
+            displayResults(currentHotels);
+            updateMapMarkers(currentHotels);
+            updateStats(currentHotels);
+        }
+        
+        function getCurrentLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        currentLocation = { lat: position.coords.latitude, lng: position.coords.longitude };
+                        map.setCenter(currentLocation);
+                        map.setZoom(13);
+                        currentHotels = getNearbyHotels(currentLocation.lat, currentLocation.lng);
+                        displayResults(currentHotels);
+                        updateMapMarkers(currentHotels);
+                        updateStats(currentHotels);
+                        document.getElementById('locationInput').value = "Your Current Location";
+                    },
+                    () => alert('Unable to get your location. Please enter a location manually.')
+                );
+            } else {
+                alert('Geolocation is not supported by your browser.');
+            }
+        }
+        
+        function initMap() {
+            map = new google.maps.Map(document.getElementById('map'), {
+                center: currentLocation,
+                zoom: 12,
+                styles: [{ featureType: "poi", stylers: [{ visibility: "off" }] }]
+            });
+            currentHotels = getNearbyHotels(currentLocation.lat, currentLocation.lng);
+            displayResults(currentHotels);
+            updateMapMarkers(currentHotels);
+            updateStats(currentHotels);
+        }
+        
+        // Load user data
+        function loadUserData() {
+            const user = JSON.parse(localStorage.getItem('cil_user') || '{}');
+            if (user.firstName) {
+                document.getElementById('userName').textContent = `${user.firstName} ${user.lastName || ''}`;
+                document.getElementById('userEmail').textContent = user.email || 'guest@example.com';
+                document.getElementById('welcomeName').textContent = user.firstName;
+            }
+        }
+        
+        loadUserData();
+        window.initMap = initMap;
+    </script>
+</body>
+</html>

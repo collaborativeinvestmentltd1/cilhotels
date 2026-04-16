@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Hotels Nearby – CIL Hotel Turnaround Services</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places&callback=initMap" async defer></script>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.5rem;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #7C2D2D;
+            display: block;
+            letter-spacing: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+        
+        .nav-links > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover,
+        .nav-links > a.active {
+            color: #7C2D2D;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #7C2D2D;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #7C2D2D;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #6B2626 0%, #8A4133 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 45, 45, 0.2);
+        }
+        
+        .btn-outline {
+            border: 2px solid #7C2D2D;
+            color: #7C2D2D;
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: #7C2D2D;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .btn-gold {
+            background: #D4AF37;
+            color: #1e293b;
+        }
+        
+        .btn-gold:hover {
+            background: #c4a12e;
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7C2D2D;
+        }
+        
+        /* Hero Section */
+        .find-hero {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+        
+        .find-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .find-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* Search & Filter Bar */
+        .search-bar {
+            background: white;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 80px;
+            z-index: 100;
+            background: white;
+        }
+        
+        .search-container {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        
+        .search-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        
+        .search-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #64748b;
+            margin-bottom: 0.25rem;
+        }
+        
+        .search-input, .search-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+        
+        .search-input:focus, .search-select:focus {
+            outline: none;
+            border-color: #7C2D2D;
+        }
+        
+        .btn-search {
+            background: #7C2D2D;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            height: 46px;
+        }
+        
+        .btn-search:hover {
+            background: #9B4B3C;
+        }
+        
+        /* Map & Results Layout */
+        .map-results-wrapper {
+            display: flex;
+            gap: 2rem;
+            padding: 2rem 0;
+            min-height: 600px;
+        }
+        
+        .map-container {
+            flex: 2;
+            height: 600px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            position: sticky;
+            top: 150px;
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .results-container {
+            flex: 1;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        
+        .results-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .results-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        
+        .results-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        
+        /* Hotel Cards */
+        .hotel-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .hotel-card:hover {
+            transform: translateX(5px);
+            border-color: #7C2D2D;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .hotel-card.featured {
+            border-left: 4px solid #D4AF37;
+        }
+        
+        .hotel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hotel-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #7C2D2D;
+        }
+        
+        .badge {
+            font-size: 0.7rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        .badge-cil {
+            background: #7C2D2D;
+            color: white;
+        }
+        
+        .badge-sponsored {
+            background: #D4AF37;
+            color: #1e293b;
+        }
+        
+        .badge-promoted {
+            background: #10b981;
+            color: white;
+        }
+        
+        .badge-free-ad {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .hotel-location {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hotel-location i {
+            margin-right: 0.25rem;
+            color: #7C2D2D;
+        }
+        
+        .hotel-price {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hotel-amenities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .amenity {
+            font-size: 0.7rem;
+            background: #f1f5f9;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50px;
+            color: #475569;
+        }
+        
+        .hotel-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        
+        .stars {
+            color: #f59e0b;
+            font-size: 0.8rem;
+        }
+        
+        .rating-value {
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .hotel-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+        
+        .btn-sm {
+            padding: 0.4rem 0.75rem;
+            font-size: 0.75rem;
+            border-radius: 8px;
+        }
+        
+        .ad-credit {
+            font-size: 0.7rem;
+            color: #f59e0b;
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        /* Book Now Modal */
+        .booking-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .booking-modal.active {
+            display: flex;
+        }
+        
+        .booking-modal-content {
+            background: white;
+            border-radius: 32px;
+            max-width: 450px;
+            width: 90%;
+            padding: 2.5rem;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+        
+        .booking-modal-content i {
+            font-size: 4rem;
+            color: #7C2D2D;
+            margin-bottom: 1rem;
+        }
+        
+        .booking-modal-content h2 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+        
+        .booking-modal-content p {
+            color: #64748b;
+            margin-bottom: 1.5rem;
+        }
+        
+        .booking-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Advertise Section */
+        .advertise-section {
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            border-radius: 24px;
+            padding: 3rem;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid #fed7aa;
+        }
+        
+        .advertise-section h2 {
+            color: #b45309;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .advertise-section p {
+            color: #92400e;
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .pricing-grid {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .pricing-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            width: 220px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .pricing-card h3 {
+            color: #7C2D2D;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pricing-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #b45309;
+            margin-bottom: 1rem;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pricing-features li {
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            color: #64748b;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0b1f3a;
+            color: #94a3b8;
+            padding: 4rem 0 2rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #D4AF37;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #D4AF37;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e3a5f;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .map-results-wrapper {
+                flex-direction: column;
+            }
+            
+            .map-container {
+                position: relative;
+                top: 0;
+                height: 400px;
+            }
+            
+            .results-container {
+                max-height: 500px;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .search-group {
+                width: 100%;
+            }
+            
+            .btn-search {
+                width: 100%;
+            }
+            
+            .pricing-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="public/Images/logo.jpg" alt="CIL Hotel Turnaround Services" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL Hotel</span>
+                        <span class="logo-sub">Turnaround Services</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                
+                <!-- Hotels Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Hotels <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="hotel-management/apply.html">Apply For Management</a>
+                        <a href="for-sale/index.html">Sell Your Hotel</a>
+                        <a href="find-hotels.html">Find Nearby Hotels</a>
+                    </div>
+                </div>
+                
+                <div class="dropdown">
+                    <a href="#">Invest <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="invest/index.html">Opportunities</a>
+                        <a href="invest/prospectus.html">Prospectus</a>
+                        <a href="invest/faq.html">FAQ</a>
+                    </div>
+                </div>
+                
+                <a href="workforce/index.html">Workforce</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html">Contact</a>
+                
+                <div class="dropdown">
+                    <a href="#"><i class="fas fa-user-circle"></i> Portal <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="portal/register.html"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="portal/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero Section -->
+<section class="find-hero">
+    <div class="container">
+        <h1>Find Hotels Near You</h1>
+        <p>Search thousands of hotels across Nigeria. CIL-managed properties are certified for quality. Hotel owners can promote their listings with free ad credits!</p>
+    </div>
+</section>
+
+<!-- Search Bar -->
+<div class="search-bar">
+    <div class="container">
+        <div class="search-container">
+            <div class="search-group">
+                <label><i class="fas fa-map-marker-alt"></i> Location</label>
+                <input type="text" id="locationInput" class="search-input" placeholder="Enter city or address" value="Lagos, Nigeria">
+            </div>
+            <div class="search-group">
+                <label><i class="fas fa-chart-line"></i> Price Range</label>
+                <select id="priceFilter" class="search-select">
+                    <option value="all">All Prices</option>
+                    <option value="budget">Budget (Under ₦20k)</option>
+                    <option value="mid">Mid-Range (₦20k - ₦50k)</option>
+                    <option value="luxury">Luxury (₦50k+)</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <label><i class="fas fa-star"></i> Rating</label>
+                <select id="ratingFilter" class="search-select">
+                    <option value="all">Any Rating</option>
+                    <option value="4">4★ & Up</option>
+                    <option value="3">3★ & Up</option>
+                </select>
+            </div>
+            <div class="search-group">
+                <label><i class="fas fa-utensils"></i> Amenities</label>
+                <select id="amenityFilter" class="search-select">
+                    <option value="all">All Amenities</option>
+                    <option value="wifi">WiFi</option>
+                    <option value="pool">Pool</option>
+                    <option value="restaurant">Restaurant</option>
+                    <option value="parking">Parking</option>
+                    <option value="gym">Gym</option>
+                </select>
+            </div>
+            <button class="btn-search" onclick="searchHotels()"><i class="fas fa-search"></i> Search</button>
+        </div>
+    </div>
+</div>
+
+<!-- Map & Results -->
+<div class="container">
+    <div class="map-results-wrapper">
+        <div class="map-container">
+            <div id="map"></div>
+        </div>
+        <div class="results-container" id="resultsContainer">
+            <div class="loading">Loading hotels near you...</div>
+        </div>
+    </div>
+</div>
+
+<!-- Advertise Section -->
+<div class="container">
+    <div class="advertise-section">
+        <h2><i class="fas fa-bullhorn"></i> Promote Your Hotel on CIL</h2>
+        <p>Get more visibility and attract more guests. Every hotel owner gets 5 free ad credits per month to promote in different LGAs!</p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Free</h3>
+                <div class="pricing-price">₦0</div>
+                <ul class="pricing-features">
+                    <li>✓ 5 free ads/month</li>
+                    <li>✓ Target different LGAs</li>
+                    <li>✓ Basic listing</li>
+                </ul>
+                <a href="portal/register.html?type=hotel" class="btn btn-outline btn-sm">Get Started</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Basic</h3>
+                <div class="pricing-price">₦15,000<span style="font-size:0.8rem;">/month</span></div>
+                <ul class="pricing-features">
+                    <li>✓ 20 ads/month</li>
+                    <li>✓ Priority listing</li>
+                    <li>✓ "Promoted" badge</li>
+                </ul>
+                <a href="portal/upgrade.html" class="btn btn-primary btn-sm">Upgrade</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Premium</h3>
+                <div class="pricing-price">₦40,000<span style="font-size:0.8rem;">/month</span></div>
+                <ul class="pricing-features">
+                    <li>✓ Unlimited ads</li>
+                    <li>✓ Featured placement</li>
+                    <li>✓ Gold pin on map</li>
+                    <li>✓ Analytics dashboard</li>
+                </ul>
+                <a href="portal/upgrade.html" class="btn btn-primary btn-sm">Upgrade</a>
+            </div>
+        </div>
+        <p style="margin-top: 1.5rem; font-size: 0.85rem;">CIL-managed hotels get free premium visibility with "CIL Managed" certification.</p>
+    </div>
+</div>
+
+<!-- Booking Modal (shown when clicking Book Now without account) -->
+<div id="bookingModal" class="booking-modal">
+    <div class="booking-modal-content">
+        <i class="fas fa-hotel"></i>
+        <h2>Create an Account to Book</h2>
+        <p>Sign up for a free account to book hotels, save your favorites, and get exclusive deals.</p>
+        <div class="booking-buttons">
+            <a href="portal/register.html" class="btn btn-primary">Create Free Account</a>
+            <a href="portal/login.html" class="btn btn-outline">Sign In</a>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.8rem;">Already have an account? Sign in to continue booking.</p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Hotel Turnaround Services</h3>
+                <p>A Division of Collaborative Investment Ltd. We revive underperforming hotels and restore them to profitability.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="invest/faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Hotel Owners</h4>
+                <ul>
+                    <li><a href="hotel-management/apply.html">Apply for Management</a></li>
+                    <li><a href="workforce/index.html">Hire Staff</a></li>
+                    <li><a href="for-sale/index.html">Sell Your Hotel</a></li>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Investors</h4>
+                <ul>
+                    <li><a href="invest/index.html">Current Opportunities</a></li>
+                    <li><a href="invest/prospectus.html">Prospectus</a></li>
+                    <li><a href="for-sale/index.html">Buy A Hotel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Travelers</h4>
+                <ul>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                    <li><a href="find-hotels.html">Nearby Search</a></li>
+                    <li><a href="certified-hotels.html">CIL Certified Hotels</a></li>
+                    <li><a href="blog.html">Travel Guide</a></li>
+                </ul>
+                <h4 style="margin-top: 1rem;">Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> 0800 CIL HOTEL</li>
+                    <li><i class="fas fa-envelope"></i> hotels@cilholding.ng</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Hotel Turnaround Services — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="legal/privacy.html">Privacy Policy</a> | <a href="legal/terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+    
+    // Sample hotel data with advertising tiers
+    const hotelsData = [
+        { id: 1, name: "The Victoria Hotel", lat: 6.4304, lng: 3.4194, lga: "Eti-Osa", priceRange: "luxury", rating: 4.8, cilManaged: true, advertiserTier: "cil", amenities: ["pool", "restaurant", "wifi", "gym"], address: "Victoria Island, Lagos", phone: "0801 234 5678", pricePerNight: 65000 },
+        { id: 2, name: "Harbor Lights Resort", lat: 6.4404, lng: 3.4294, lga: "Eti-Osa", priceRange: "luxury", rating: 4.6, cilManaged: true, advertiserTier: "cil", amenities: ["pool", "restaurant", "wifi", "spa"], address: "Lekki Phase 1, Lagos", phone: "0802 345 6789", pricePerNight: 55000 },
+        { id: 3, name: "Ikeja Grand Hotel", lat: 6.6018, lng: 3.3515, lga: "Ikeja", priceRange: "mid", rating: 4.3, cilManaged: true, advertiserTier: "cil", amenities: ["restaurant", "wifi", "parking"], address: "Ikeja, Lagos", phone: "0803 456 7890", pricePerNight: 35000 },
+        { id: 4, name: "Abuja City Hotel", lat: 9.0765, lng: 7.3986, lga: "Abuja", priceRange: "mid", rating: 4.2, cilManaged: true, advertiserTier: "cil", amenities: ["restaurant", "wifi", "gym"], address: "Central Abuja", phone: "0804 567 8901", pricePerNight: 40000 },
+        { id: 5, name: "Sunset Beach Hotel", lat: 6.4204, lng: 3.4094, lga: "Eti-Osa", priceRange: "luxury", rating: 4.5, cilManaged: false, advertiserTier: "premium", adCreditsRemaining: null, amenities: ["pool", "restaurant", "wifi", "spa"], address: "Lekki, Lagos", phone: "0805 678 9012", pricePerNight: 75000 },
+        { id: 6, name: "City Center Suites", lat: 6.4504, lng: 3.3994, lga: "Lagos Island", priceRange: "budget", rating: 3.9, cilManaged: false, advertiserTier: "free", adCreditsRemaining: 3, amenities: ["wifi", "parking"], address: "Marina, Lagos", phone: "0806 789 0123", pricePerNight: 18000 },
+        { id: 7, name: "Airport View Hotel", lat: 6.5818, lng: 3.3215, lga: "Ikeja", priceRange: "budget", rating: 3.8, cilManaged: false, advertiserTier: "free", adCreditsRemaining: 5, amenities: ["wifi", "restaurant"], address: "Airport Road, Lagos", phone: "0807 890 1234", pricePerNight: 15000 },
+        { id: 8, name: "Grand Oak Hotel", lat: 6.4704, lng: 3.3894, lga: "Surulere", priceRange: "mid", rating: 4.1, cilManaged: false, advertiserTier: "basic", adCreditsRemaining: null, amenities: ["restaurant", "wifi", "gym"], address: "Surulere, Lagos", phone: "0808 901 2345", pricePerNight: 28000 },
+        { id: 9, name: "Port Harcourt Plaza", lat: 4.8156, lng: 7.0498, lga: "Port Harcourt", priceRange: "mid", rating: 4.0, cilManaged: false, advertiserTier: "free", adCreditsRemaining: 2, amenities: ["wifi", "restaurant", "parking"], address: "GRA, Port Harcourt", phone: "0809 012 3456", pricePerNight: 30000 },
+        { id: 10, name: "Enugu Highland Hotel", lat: 6.4474, lng: 7.5123, lga: "Enugu", priceRange: "budget", rating: 3.7, cilManaged: false, advertiserTier: "free", adCreditsRemaining: 4, amenities: ["wifi"], address: "Enugu City", phone: "0810 123 4567", pricePerNight: 12000 }
+    ];
+    
+    let map;
+    let markers = [];
+    let currentLocation = { lat: 6.5244, lng: 3.3792 }; // Lagos default
+    let selectedHotelForBooking = null;
+    
+    function initMap() {
+        currentLocation = { lat: 6.5244, lng: 3.3792 };
+        
+        map = new google.maps.Map(document.getElementById('map'), {
+            center: currentLocation,
+            zoom: 12,
+            styles: [
+                { featureType: "poi", stylers: [{ visibility: "off" }] }
+            ]
+        });
+        
+        searchHotels();
+    }
+    
+    function searchHotels() {
+        const location = document.getElementById('locationInput').value;
+        const priceFilter = document.getElementById('priceFilter').value;
+        const ratingFilter = document.getElementById('ratingFilter').value;
+        const amenityFilter = document.getElementById('amenityFilter').value;
+        
+        let filtered = [...hotelsData];
+        
+        if (priceFilter !== 'all') {
+            filtered = filtered.filter(h => h.priceRange === priceFilter);
+        }
+        
+        if (ratingFilter !== 'all') {
+            filtered = filtered.filter(h => h.rating >= parseFloat(ratingFilter));
+        }
+        
+        if (amenityFilter !== 'all') {
+            filtered = filtered.filter(h => h.amenities.includes(amenityFilter));
+        }
+        
+        // Sort by advertiser tier: premium > cil > basic > free
+        const tierOrder = { premium: 1, cil: 2, basic: 3, free: 4 };
+        filtered.sort((a, b) => (tierOrder[a.advertiserTier] || 5) - (tierOrder[b.advertiserTier] || 5));
+        
+        displayResults(filtered);
+        updateMapMarkers(filtered);
+    }
+    
+    function displayResults(hotels) {
+        const container = document.getElementById('resultsContainer');
+        
+        if (hotels.length === 0) {
+            container.innerHTML = '<div class="no-results"><i class="fas fa-hotel"></i><p>No hotels found matching your criteria.</p></div>';
+            return;
+        }
+        
+        container.innerHTML = hotels.map(hotel => {
+            let badges = '';
+            if (hotel.cilManaged) {
+                badges += '<span class="badge badge-cil"><i class="fas fa-check-circle"></i> CIL Managed</span> ';
+            }
+            if (hotel.advertiserTier === 'premium') {
+                badges += '<span class="badge badge-sponsored"><i class="fas fa-crown"></i> Featured</span> ';
+            } else if (hotel.advertiserTier === 'basic') {
+                badges += '<span class="badge badge-promoted"><i class="fas fa-chart-line"></i> Promoted</span> ';
+            }
+            
+            let adCreditHtml = '';
+            if (hotel.advertiserTier === 'free' && hotel.adCreditsRemaining > 0) {
+                adCreditHtml = `<div class="ad-credit"><i class="fas fa-ticket-alt"></i> ${hotel.adCreditsRemaining} free ads remaining this month</div>`;
+            }
+            
+            const stars = '★'.repeat(Math.floor(hotel.rating)) + '☆'.repeat(5 - Math.floor(hotel.rating));
+            const formattedPrice = `₦${hotel.pricePerNight.toLocaleString()}`;
+            
+            return `
+                <div class="hotel-card ${hotel.advertiserTier === 'premium' ? 'featured' : ''}" onclick="centerOnHotel(${hotel.lat}, ${hotel.lng}, '${hotel.name}')">
+                    <div class="hotel-header">
+                        <h3 class="hotel-name">${hotel.name}</h3>
+                        <div>${badges}</div>
+                    </div>
+                    <div class="hotel-location"><i class="fas fa-map-marker-alt"></i> ${hotel.address}</div>
+                    <div class="hotel-price">${formattedPrice} <span style="font-size:0.7rem;">/ night</span></div>
+                    <div class="hotel-amenities">${hotel.amenities.map(a => `<span class="amenity"><i class="fas fa-${a === 'wifi' ? 'wifi' : a === 'pool' ? 'swimming-pool' : a === 'restaurant' ? 'utensils' : a === 'parking' ? 'parking' : a === 'gym' ? 'dumbbell' : 'check'}"></i> ${a}</span>`).join('')}</div>
+                    <div class="hotel-rating">
+                        <div class="stars">${stars}</div>
+                        <span class="rating-value">${hotel.rating}</span>
+                    </div>
+                    <div class="hotel-actions">
+                        <a href="tel:${hotel.phone}" class="btn btn-outline btn-sm" onclick="event.stopPropagation()"><i class="fas fa-phone"></i> Call</a>
+                        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); bookHotel(${hotel.id})"><i class="fas fa-calendar-check"></i> Book Now</button>
+                    </div>
+                    ${adCreditHtml}
+                </div>
+            `;
+        }).join('');
+    }
+    
+    function updateMapMarkers(hotels) {
+        markers.forEach(m => m.setMap(null));
+        markers = [];
+        
+        hotels.forEach(hotel => {
+            let iconUrl = 'https://maps.google.com/mapfiles/ms/icons/red-dot.png';
+            if (hotel.advertiserTier === 'premium') iconUrl = 'https://maps.google.com/mapfiles/ms/icons/yellow-dot.png';
+            else if (hotel.cilManaged) iconUrl = 'https://maps.google.com/mapfiles/ms/icons/green-dot.png';
+            else if (hotel.advertiserTier === 'basic') iconUrl = 'https://maps.google.com/mapfiles/ms/icons/blue-dot.png';
+            
+            const marker = new google.maps.Marker({
+                position: { lat: hotel.lat, lng: hotel.lng },
+                map: map,
+                title: hotel.name,
+                icon: { url: iconUrl, scaledSize: new google.maps.Size(32, 32) }
+            });
+            
+            const infoWindow = new google.maps.InfoWindow({
+                content: `<div style="padding: 8px;"><strong>${hotel.name}</strong><br>${hotel.address}<br>Rating: ${hotel.rating}★<br><button onclick="bookHotel(${hotel.id})" style="margin-top:5px; padding:4px 12px; background:#7C2D2D; color:white; border:none; border-radius:6px; cursor:pointer;">Book Now</button></div>`
+            });
+            
+            marker.addListener('click', () => infoWindow.open(map, marker));
+            markers.push(marker);
+        });
+    }
+    
+    function centerOnHotel(lat, lng, name) {
+        map.setCenter({ lat, lng });
+        map.setZoom(16);
+    }
+    
+    function bookHotel(id) {
+        selectedHotelForBooking = hotelsData.find(h => h.id === id);
+        const modal = document.getElementById('bookingModal');
+        modal.classList.add('active');
+    }
+    
+    function closeBookingModal() {
+        document.getElementById('bookingModal').classList.remove('active');
+        selectedHotelForBooking = null;
+    }
+    
+    // Close modal on outside click
+    window.onclick = function(event) {
+        const modal = document.getElementById('bookingModal');
+        if (event.target === modal) {
+            closeBookingModal();
+        }
+    }
+    
+    // Initialize map when Google Maps loads
+    window.initMap = initMap;
+</script>
+</body>
+</html>

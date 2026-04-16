@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financials – Hotel Owner Dashboard | CIL Hotel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #1e293b; background: #f8fafc; }
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background: white; border-right: 1px solid #e2e8f0; position: fixed; height: 100vh; overflow-y: auto; padding: 2rem 0; }
+        .sidebar-header { padding: 0 1.5rem 1.5rem; border-bottom: 1px solid #e2e8f0; }
+        .sidebar-header .logo { display: flex; align-items: center; gap: 0.75rem; }
+        .sidebar-header .logo-img { width: 40px; height: 40px; object-fit: contain; }
+        .sidebar-header .logo-text { font-size: 1.2rem; font-weight: 700; color: #7C2D2D; }
+        .user-info { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+        .user-avatar { width: 50px; height: 50px; background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; margin-bottom: 0.75rem; }
+        .user-name { font-weight: 700; color: #0f2b5e; }
+        .user-email { font-size: 0.75rem; color: #64748b; }
+        .sidebar-menu { list-style: none; padding: 0 1rem; }
+        .sidebar-menu li { margin-bottom: 0.25rem; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; color: #475569; text-decoration: none; border-radius: 12px; transition: all 0.3s; }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: #fef3c7; color: #7C2D2D; }
+        .sidebar-menu a i { width: 20px; }
+        .main-content { flex: 1; margin-left: 280px; padding: 2rem; }
+        .page-header { margin-bottom: 2rem; }
+        .page-header h1 { font-size: 1.8rem; color: #0f2b5e; }
+        
+        /* Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        .stat-card { background: white; padding: 1.5rem; border-radius: 16px; border: 1px solid #e2e8f0; text-align: center; }
+        .stat-number { font-size: 1.8rem; font-weight: 800; color: #7C2D2D; }
+        .stat-label { font-size: 0.8rem; color: #64748b; margin-top: 0.25rem; }
+        
+        /* Cards */
+        .card { background: white; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 1.5rem; }
+        .card-header { padding: 1.5rem; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+        .card-header h3 { color: #0f2b5e; font-size: 1.1rem; }
+        .card-body { padding: 1.5rem; }
+        .chart-container { height: 250px; }
+        
+        /* Buttons */
+        .btn { padding: 0.5rem 1rem; border-radius: 8px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; border: none; font-family: inherit; }
+        .btn-primary { background: #7C2D2D; color: white; }
+        .btn-primary:hover { background: #6B2626; transform: translateY(-2px); }
+        .btn-success { background: #10b981; color: white; }
+        .btn-success:hover { background: #059669; }
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+        .btn-outline { border: 1px solid #7C2D2D; color: #7C2D2D; background: transparent; }
+        .btn-outline:hover { background: #7C2D2D; color: white; }
+        
+        /* Bank Details Display */
+        .bank-details { background: #f8fafc; padding: 1rem; border-radius: 12px; margin-top: 0.5rem; }
+        .bank-details p { margin: 0.25rem 0; font-size: 0.9rem; }
+        
+        /* Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center; }
+        .modal.active { display: flex; }
+        .modal-content { background: white; border-radius: 24px; max-width: 500px; width: 90%; padding: 2rem; position: relative; max-height: 90vh; overflow-y: auto; }
+        .modal-close { position: absolute; top: 1rem; right: 1rem; background: #f1f5f9; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .form-group { margin-bottom: 1.25rem; }
+        .form-label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.85rem; }
+        .form-control { width: 100%; padding: 0.75rem 1rem; border: 1px solid #e2e8f0; border-radius: 12px; font-family: 'Inter', sans-serif; }
+        .form-control:focus { outline: none; border-color: #7C2D2D; }
+        
+        /* Transaction Table */
+        .transaction-table { width: 100%; border-collapse: collapse; }
+        .transaction-table th, .transaction-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        .transaction-table th { background: #f8fafc; font-weight: 600; color: #475569; }
+        .status-success { color: #10b981; font-weight: 600; }
+        .status-pending { color: #f59e0b; font-weight: 600; }
+        .type-deposit { color: #10b981; }
+        .type-withdraw { color: #ef4444; }
+        
+        @media (max-width: 1024px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .sidebar { display: none; } .main-content { margin-left: 0; } .stats-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header"><div class="logo"><img src="../public/Images/logo.jpg" alt="CIL Hotel" class="logo-img"><span class="logo-text">CIL Hotel</span></div>
+            <div class="user-info"><div class="user-avatar"><i class="fas fa-building"></i></div><div class="user-name" id="userName">Chidi Okonkwo</div><div class="user-email">hotelowner@example.com</div></div></div>
+            <ul class="sidebar-menu">
+                <li><a href="hotelowner-dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="hotelowner-performance.html"><i class="fas fa-chart-line"></i> Performance</a></li>
+                <li><a href="hotelowner-staff.html"><i class="fas fa-users"></i> Staff Management</a></li>
+                <li><a href="hotelowner-inspections.html"><i class="fas fa-clipboard-list"></i> Inspections</a></li>
+                <li><a href="hotelowner-reports.html"><i class="fas fa-file-alt"></i> Reports</a></li>
+                <li><a href="hotelowner-financials.html" class="active"><i class="fas fa-chart-pie"></i> Financials</a></li>
+                <li><a href="hotelowner-loans.html"><i class="fas fa-hand-holding-usd"></i> CIL Loans</a></li>
+                <li><a href="hotelowner-settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                <li><a href="hotelowner-salehotel.html"><i class="fas fa-tag"></i> Sell Hotel</a></li>
+                <li><a href="../index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+        
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Financial Overview</h1>
+                <p style="color: #64748b;">Revenue, expenses, and account management</p>
+            </div>
+            
+            <!-- Balance & Stats -->
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-number" id="availableBalance">₦12,450,000</div><div class="stat-label">Available Balance</div></div>
+                <div class="stat-card"><div class="stat-number">₦112.5M</div><div class="stat-label">YTD Revenue</div></div>
+                <div class="stat-card"><div class="stat-number">₦68.2M</div><div class="stat-label">YTD Expenses</div></div>
+                <div class="stat-card"><div class="stat-number">₦44.3M</div><div class="stat-label">Net Profit</div></div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-wallet"></i> Account Actions</h3></div>
+                <div class="card-body">
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn btn-success" onclick="openDepositModal()"><i class="fas fa-arrow-down"></i> Deposit Funds</button>
+                        <button class="btn btn-danger" onclick="openWithdrawModal()"><i class="fas fa-arrow-up"></i> Withdraw Funds</button>
+                        <button class="btn btn-outline" onclick="openBankModal()"><i class="fas fa-university"></i> Manage Bank Details</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bank Details Display -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-university"></i> Withdrawal Bank Account</h3></div>
+                <div class="card-body" id="bankDetailsDisplay"></div>
+            </div>
+            
+            <!-- Charts -->
+            <div class="card"><div class="card-header"><h3>Revenue vs Expenses</h3></div><div class="card-body"><div class="chart-container"><canvas id="financialChart"></canvas></div></div></div>
+            <div class="card"><div class="card-header"><h3>Expense Breakdown</h3></div><div class="card-body"><div class="chart-container"><canvas id="expenseChart"></canvas></div></div></div>
+            
+            <!-- Transaction History -->
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-history"></i> Recent Transactions</h3></div>
+                <div class="card-body">
+                    <div style="overflow-x: auto;">
+                        <table class="transaction-table">
+                            <thead><tr><th>Date</th><th>Type</th><th>Description</th><th>Amount</th><th>Status</th></tr></thead>
+                            <tbody id="transactionList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Deposit Modal -->
+    <div id="depositModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal('depositModal')"><i class="fas fa-times"></i></div>
+            <h2 style="color: #7C2D2D; margin-bottom: 1rem;">Deposit Funds</h2>
+            <form onsubmit="processDeposit(event)">
+                <div class="form-group"><label class="form-label">Amount (₦)</label><input type="number" class="form-control" id="depositAmount" required placeholder="Enter amount (min ₦1,000)"></div>
+                <div class="form-group"><label class="form-label">Payment Method</label><select class="form-control" id="paymentMethod"><option value="bank">Bank Transfer</option><option value="card">Card Payment</option></select></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Proceed to Deposit</button>
+            </form>
+            <p style="font-size: 0.7rem; color: #64748b; margin-top: 1rem;">Funds will reflect immediately after confirmation.</p>
+        </div>
+    </div>
+    
+    <!-- Withdraw Modal -->
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal('withdrawModal')"><i class="fas fa-times"></i></div>
+            <h2 style="color: #7C2D2D; margin-bottom: 1rem;">Withdraw Funds</h2>
+            <div id="withdrawBankDisplay" class="bank-details" style="margin-bottom: 1rem;"></div>
+            <form onsubmit="processWithdraw(event)">
+                <div class="form-group"><label class="form-label">Amount (₦)</label><input type="number" class="form-control" id="withdrawAmount" required placeholder="Enter amount (min ₦5,000)"></div>
+                <div class="form-group"><label class="form-label">Reason (Optional)</label><textarea class="form-control" rows="2" placeholder="Reason for withdrawal"></textarea></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Request Withdrawal</button>
+            </form>
+            <p style="font-size: 0.7rem; color: #64748b; margin-top: 1rem;">Withdrawals processed within 2-3 business days.</p>
+        </div>
+    </div>
+    
+    <!-- Bank Details Modal -->
+    <div id="bankModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal('bankModal')"><i class="fas fa-times"></i></div>
+            <h2 style="color: #7C2D2D; margin-bottom: 1rem;">Bank Account Details</h2>
+            <form onsubmit="saveBankDetails(event)">
+                <div class="form-group"><label class="form-label">Bank Name</label><input type="text" class="form-control" id="bankName" required placeholder="e.g., First Bank, GTBank"></div>
+                <div class="form-group"><label class="form-label">Account Number</label><input type="text" class="form-control" id="accountNumber" required placeholder="10-digit account number"></div>
+                <div class="form-group"><label class="form-label">Account Name</label><input type="text" class="form-control" id="accountName" required placeholder="Full name as on account"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Save Bank Details</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Hotel Owner Financial Data
+        let hotelData = {
+            availableBalance: 12450000,
+            bankDetails: null,
+            transactions: [
+                { date: "2026-03-20", type: "deposit", description: "Booking Revenue - The Victoria Hotel", amount: 850000, status: "completed" },
+                { date: "2026-03-15", type: "deposit", description: "Booking Revenue - Corporate Event", amount: 1200000, status: "completed" },
+                { date: "2026-03-10", type: "withdraw", description: "Staff Salary Payment", amount: 2500000, status: "completed" },
+                { date: "2026-03-05", type: "deposit", description: "Booking Revenue - Weekend Stays", amount: 950000, status: "completed" },
+                { date: "2026-02-28", type: "withdraw", description: "Utility Bills Payment", amount: 450000, status: "completed" },
+                { date: "2026-02-25", type: "deposit", description: "Booking Revenue - Business Travelers", amount: 1100000, status: "completed" }
+            ]
+        };
+        
+        function formatMoney(amount) { return `₦${amount.toLocaleString()}`; }
+        
+        function formatDate(dateString) { return new Date(dateString).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); }
+        
+        function updateBalance() {
+            document.getElementById('availableBalance').textContent = formatMoney(hotelData.availableBalance);
+        }
+        
+        function loadBankDetails() {
+            const saved = localStorage.getItem('hotelowner_bank_details');
+            if (saved) {
+                hotelData.bankDetails = JSON.parse(saved);
+                document.getElementById('bankDetailsDisplay').innerHTML = `
+                    <div class="bank-details">
+                        <p><strong><i class="fas fa-check-circle" style="color: #10b981;"></i> Withdrawal Account</strong></p>
+                        <p><strong>Bank:</strong> ${hotelData.bankDetails.bankName}</p>
+                        <p><strong>Account Number:</strong> ${hotelData.bankDetails.accountNumber}</p>
+                        <p><strong>Account Name:</strong> ${hotelData.bankDetails.accountName}</p>
+                        <button class="btn btn-outline" style="margin-top: 0.5rem; padding: 0.25rem 0.75rem;" onclick="openBankModal()">Update Details</button>
+                    </div>
+                `;
+                document.getElementById('withdrawBankDisplay').innerHTML = `
+                    <p><strong>Withdraw to:</strong> ${hotelData.bankDetails.bankName} | ${hotelData.bankDetails.accountNumber} | ${hotelData.bankDetails.accountName}</p>
+                `;
+            } else {
+                document.getElementById('bankDetailsDisplay').innerHTML = `
+                    <div class="bank-details" style="background: #fef3c7;">
+                        <p><i class="fas fa-exclamation-triangle"></i> No bank details saved.</p>
+                        <p style="font-size: 0.8rem;">Please add your bank details to enable withdrawals.</p>
+                        <button class="btn btn-primary" style="margin-top: 0.5rem; padding: 0.25rem 0.75rem;" onclick="openBankModal()">Add Bank Details</button>
+                    </div>
+                `;
+                document.getElementById('withdrawBankDisplay').innerHTML = '<p style="color: #f59e0b;"><i class="fas fa-exclamation-triangle"></i> No bank details saved. Please add bank details before withdrawing.</p>';
+            }
+        }
+        
+        function displayTransactions() {
+            const container = document.getElementById('transactionList');
+            container.innerHTML = hotelData.transactions.map(t => `
+                <tr>
+                    <td>${formatDate(t.date)}</td>
+                    <td class="${t.type === 'deposit' ? 'type-deposit' : 'type-withdraw'}">${t.type === 'deposit' ? '<i class="fas fa-arrow-down"></i> Deposit' : '<i class="fas fa-arrow-up"></i> Withdraw'}</td>
+                    <td>${t.description}</td>
+                    <td>${formatMoney(t.amount)}</td>
+                    <td><span class="status-success">${t.status.toUpperCase()}</span></td>
+                </tr>
+            `).join('');
+        }
+        
+        function openDepositModal() { document.getElementById('depositModal').classList.add('active'); }
+        function openWithdrawModal() { 
+            if (hotelData.bankDetails) {
+                document.getElementById('withdrawModal').classList.add('active');
+            } else {
+                alert('Please add your bank details before withdrawing.');
+                openBankModal();
+            }
+        }
+        function openBankModal() { document.getElementById('bankModal').classList.add('active'); }
+        function closeModal(modalId) { document.getElementById(modalId).classList.remove('active'); }
+        
+        function processDeposit(event) {
+            event.preventDefault();
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+            if (amount < 1000) { alert('Minimum deposit is ₦1,000'); return; }
+            hotelData.availableBalance += amount;
+            hotelData.transactions.unshift({ date: new Date().toISOString().split('T')[0], type: "deposit", description: "Manual Deposit", amount: amount, status: "completed" });
+            updateBalance();
+            displayTransactions();
+            closeModal('depositModal');
+            alert(`✅ Deposit of ${formatMoney(amount)} successful! New balance: ${formatMoney(hotelData.availableBalance)}`);
+            document.getElementById('depositAmount').value = '';
+        }
+        
+        function processWithdraw(event) {
+            event.preventDefault();
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            if (amount > hotelData.availableBalance) { alert(`Insufficient balance. Available: ${formatMoney(hotelData.availableBalance)}`); return; }
+            if (amount < 5000) { alert('Minimum withdrawal is ₦5,000'); return; }
+            hotelData.availableBalance -= amount;
+            hotelData.transactions.unshift({ date: new Date().toISOString().split('T')[0], type: "withdraw", description: "Withdrawal Request", amount: amount, status: "pending" });
+            updateBalance();
+            displayTransactions();
+            closeModal('withdrawModal');
+            alert(`✅ Withdrawal request of ${formatMoney(amount)} submitted. Funds will be processed within 2-3 business days.`);
+            document.getElementById('withdrawAmount').value = '';
+        }
+        
+        function saveBankDetails(event) {
+            event.preventDefault();
+            hotelData.bankDetails = {
+                bankName: document.getElementById('bankName').value,
+                accountNumber: document.getElementById('accountNumber').value,
+                accountName: document.getElementById('accountName').value
+            };
+            localStorage.setItem('hotelowner_bank_details', JSON.stringify(hotelData.bankDetails));
+            loadBankDetails();
+            closeModal('bankModal');
+            alert('✅ Bank details saved successfully!');
+        }
+        
+        // Initialize Charts
+        new Chart(document.getElementById('financialChart'), { 
+            type: 'line', 
+            data: { labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], 
+            datasets: [{ label: 'Revenue (₦M)', data: [15, 16.5, 18, 19, 20.5, 22], borderColor: '#7C2D2D' }, 
+                       { label: 'Expenses (₦M)', data: [9, 9.5, 10, 10.5, 11, 11.5], borderColor: '#ef4444' }] }, 
+            options: { responsive: true } 
+        });
+        new Chart(document.getElementById('expenseChart'), { 
+            type: 'pie', 
+            data: { labels: ['Staff Salaries (35%)', 'Utilities (20%)', 'Maintenance (15%)', 'Marketing (12%)', 'Supplies (10%)', 'Other (8%)'], 
+            datasets: [{ data: [35, 20, 15, 12, 10, 8], 
+                        backgroundColor: ['#7C2D2D', '#9B4B3C', '#D4AF37', '#10b981', '#f59e0b', '#64748b'] }] }, 
+            options: { responsive: true } 
+        });
+        
+        function loadUserData() {
+            const user = JSON.parse(localStorage.getItem('cil_user') || '{}');
+            if (user.firstName) document.getElementById('userName').textContent = `${user.firstName} ${user.lastName || ''}`;
+        }
+        
+        loadUserData();
+        loadBankDetails();
+        updateBalance();
+        displayTransactions();
+        
+        // Expose functions globally
+        window.openDepositModal = openDepositModal;
+        window.openWithdrawModal = openWithdrawModal;
+        window.openBankModal = openBankModal;
+        window.closeModal = closeModal;
+        window.processDeposit = processDeposit;
+        window.processWithdraw = processWithdraw;
+        window.saveBankDetails = saveBankDetails;
+    </script>
+</body>
+</html>

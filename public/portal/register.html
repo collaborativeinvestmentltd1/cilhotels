@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register – CIL Hotel Turnaround Services Portal</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.75rem;
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #7C2D2D;
+        }
+        
+        .logo-sub {
+            font-size: 0.65rem;
+            font-weight: 400;
+            color: #7C2D2D;
+            display: block;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #7C2D2D;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #7C2D2D;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #7C2D2D;
+        }
+        
+        .btn-outline-small {
+            border: 1px solid #7C2D2D;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            color: #7C2D2D;
+            background: transparent;
+        }
+        
+        .btn-outline-small:hover {
+            background: #7C2D2D;
+            color: white;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7C2D2D;
+        }
+        
+        /* Registration Container */
+        .register-container {
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+        
+        .register-card {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+        
+        .register-header {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            padding: 2rem;
+            text-align: center;
+            color: white;
+        }
+        
+        .register-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .register-header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .register-body {
+            padding: 2.5rem;
+        }
+        
+        /* Role Selection Cards */
+        .role-section {
+            margin-bottom: 2rem;
+        }
+        
+        .role-section h3 {
+            font-size: 1rem;
+            color: #64748b;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .role-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        
+        .role-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .role-card:hover {
+            border-color: #7C2D2D;
+            transform: translateY(-2px);
+        }
+        
+        .role-card.selected {
+            border-color: #7C2D2D;
+            background: #fef3c7;
+            box-shadow: 0 4px 12px rgba(124, 45, 45, 0.1);
+        }
+        
+        .role-icon {
+            width: 50px;
+            height: 50px;
+            background: #fef3c7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.75rem;
+            color: #7C2D2D;
+            font-size: 1.5rem;
+        }
+        
+        .role-card.selected .role-icon {
+            background: #7C2D2D;
+            color: white;
+        }
+        
+        .role-card h4 {
+            font-size: 1rem;
+            color: #1e293b;
+            margin-bottom: 0.25rem;
+        }
+        
+        .role-card p {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.85rem;
+        }
+        
+        .form-label i {
+            color: #7C2D2D;
+            margin-right: 0.3rem;
+        }
+        
+        .required::after {
+            content: '*';
+            color: #ef4444;
+            margin-left: 0.25rem;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #7C2D2D;
+            box-shadow: 0 0 0 3px rgba(124, 45, 45, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .input-icon {
+            position: relative;
+        }
+        
+        .input-icon i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1rem;
+        }
+        
+        .input-icon .form-control {
+            padding-left: 2.75rem;
+        }
+        
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #94a3b8;
+        }
+        
+        /* Conditional Fields */
+        .conditional-fields {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .conditional-fields.show {
+            display: block;
+        }
+        
+        /* Terms Checkbox */
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+        }
+        
+        .terms-checkbox input {
+            width: 1.2rem;
+            height: 1.2rem;
+            margin-top: 0.2rem;
+            accent-color: #7C2D2D;
+        }
+        
+        .terms-checkbox label {
+            font-size: 0.85rem;
+            color: #475569;
+        }
+        
+        .terms-checkbox a {
+            color: #7C2D2D;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Submit Button */
+        .btn-register {
+            width: 100%;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.5rem;
+        }
+        
+        .btn-register:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 45, 45, 0.3);
+        }
+        
+        /* Login Link */
+        .login-link {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        .login-link a {
+            color: #7C2D2D;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0b1f3a;
+            color: #94a3b8;
+            padding: 4rem 0 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #D4AF37;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #D4AF37;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e3a5f;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .register-body {
+                padding: 1.5rem;
+            }
+            
+            .role-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="../index.html">
+                    <img src="../public/Images/logo.jpg" alt="CIL Hotel Turnaround Services" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL Hotel</span>
+                        <span class="logo-sub">Turnaround Services</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../services.html">Services</a>
+                
+                <!-- Hotels Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Hotels <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../hotel-management/apply.html">Apply For Management</a>
+                        <a href="../for-sale/index.html">Sell Your Hotel</a>
+                        <a href="../find-hotels.html">Find Nearby Hotels</a>
+                    </div>
+                </div>
+                
+                <!-- Invest Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Invest <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="../invest/index.html">Opportunities</a>
+                        <a href="../invest/prospectus.html">Prospectus</a>
+                        <a href="../invest/faq.html">FAQ</a>
+                    </div>
+                </div>
+                
+                <a href="../workforce/index.html">Workforce</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../contact.html">Contact</a>
+                
+                <!-- Portal Dropdown -->
+                <div class="dropdown">
+                    <a href="#"><i class="fas fa-user-circle"></i> Portal <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="register.html"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- REGISTRATION FORM -->
+<div class="container">
+    <div class="register-container">
+        <div class="register-card">
+            <div class="register-header">
+                <h1>Create Your Account</h1>
+                <p>Join the CIL Hotel ecosystem — whether you own a hotel, want to invest, or simply book a stay.</p>
+            </div>
+            
+            <div class="register-body">
+                <!-- Role Selection -->
+                <div class="role-section">
+                    <h3>I am a...</h3>
+                    <div class="role-cards">
+                        <div class="role-card" data-role="hotel-owner" onclick="selectRole('hotel-owner')">
+                            <div class="role-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h4>Hotel Owner</h4>
+                            <p>Manage my hotel(s), view performance, request management</p>
+                        </div>
+                        
+                        <div class="role-card" data-role="investor" onclick="selectRole('investor')">
+                            <div class="role-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h4>Investor</h4>
+                            <p>Invest in hotel turnarounds, track returns, access opportunities</p>
+                        </div>
+                        
+                        <div class="role-card" data-role="guest" onclick="selectRole('guest')">
+                            <div class="role-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h4>Guest</h4>
+                            <p>Book rooms, view reservations, access exclusive offers</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <form id="registerForm" onsubmit="handleRegister(event)">
+                    <!-- Hidden role input -->
+                    <input type="hidden" id="userRole" name="userRole" value="">
+                    
+                    <!-- Common Fields -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required"><i class="fas fa-user"></i> First Name</label>
+                            <input type="text" class="form-control" id="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required"><i class="fas fa-user"></i> Last Name</label>
+                            <input type="text" class="form-control" id="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required"><i class="fas fa-envelope"></i> Email Address</label>
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" class="form-control" id="email" placeholder="you@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required"><i class="fas fa-phone"></i> Phone Number</label>
+                            <div class="input-icon">
+                                <i class="fas fa-phone"></i>
+                                <input type="tel" class="form-control" id="phone" placeholder="0800 000 0000" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label required"><i class="fas fa-lock"></i> Password</label>
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" class="form-control" id="password" placeholder="Create a strong password" required>
+                                <span class="toggle-password" onclick="togglePassword('password')">
+                                    <i class="fas fa-eye-slash"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label required"><i class="fas fa-lock"></i> Confirm Password</label>
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" required>
+                                <span class="toggle-password" onclick="togglePassword('confirmPassword')">
+                                    <i class="fas fa-eye-slash"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hotel Owner Specific Fields -->
+                    <div id="hotelOwnerFields" class="conditional-fields">
+                        <h4 style="color: #7C2D2D; margin-bottom: 1rem;"><i class="fas fa-hotel"></i> Hotel Information</h4>
+                        <div class="form-group">
+                            <label class="form-label">Hotel Name</label>
+                            <input type="text" class="form-control" id="hotelName" placeholder="Name of your hotel">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Number of Rooms</label>
+                                <input type="number" class="form-control" id="roomCount" placeholder="e.g., 50">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Hotel Location</label>
+                                <input type="text" class="form-control" id="hotelLocation" placeholder="City, State">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Current Occupancy Rate (%)</label>
+                            <input type="number" class="form-control" id="occupancyRate" placeholder="e.g., 45">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Interested In</label>
+                            <select class="form-control" id="ownerInterest">
+                                <option value="management">Hotel Management Services</option>
+                                <option value="sell">Selling My Hotel</option>
+                                <option value="both">Both Management & Selling</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Investor Specific Fields -->
+                    <div id="investorFields" class="conditional-fields">
+                        <h4 style="color: #7C2D2D; margin-bottom: 1rem;"><i class="fas fa-chart-line"></i> Investment Information</h4>
+                        <div class="form-group">
+                            <label class="form-label">Investment Range (₦)</label>
+                            <select class="form-control" id="investmentRange">
+                                <option value="1-5m">₦1,000,000 - ₦5,000,000</option>
+                                <option value="5-10m">₦5,000,000 - ₦10,000,000</option>
+                                <option value="10-25m">₦10,000,000 - ₦25,000,000</option>
+                                <option value="25m+">₦25,000,000+</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Investment Interest</label>
+                            <select class="form-control" id="investmentInterest">
+                                <option value="turnaround">Hotel Turnaround Projects</option>
+                                <option value="new">New Hotel Developments</option>
+                                <option value="both">Both</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">How did you hear about CIL?</label>
+                            <select class="form-control" id="investorSource">
+                                <option value="social">Social Media</option>
+                                <option value="google">Google Search</option>
+                                <option value="referral">Referral</option>
+                                <option value="event">Industry Event</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Guest Specific Fields -->
+                    <div id="guestFields" class="conditional-fields">
+                        <h4 style="color: #7C2D2D; margin-bottom: 1rem;"><i class="fas fa-calendar-alt"></i> Guest Preferences</h4>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Preferred Location</label>
+                                <select class="form-control" id="preferredLocation">
+                                    <option value="any">Any Location</option>
+                                    <option value="lagos">Lagos</option>
+                                    <option value="abuja">Abuja</option>
+                                    <option value="ph">Port Harcourt</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Room Type Preference</label>
+                                <select class="form-control" id="roomPreference">
+                                    <option value="any">Any</option>
+                                    <option value="standard">Standard</option>
+                                    <option value="deluxe">Deluxe</option>
+                                    <option value="suite">Suite</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subscribe to Offers</label>
+                            <div class="checkbox-label" style="display: flex; gap: 0.5rem; align-items: center;">
+                                <input type="checkbox" id="subscribeOffers" checked>
+                                <label for="subscribeOffers">Receive exclusive offers and promotions</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Terms & Conditions -->
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="agreeTerms" required>
+                        <label for="agreeTerms">
+                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. 
+                            I understand that my account will be created based on my selected role.
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn-register" id="registerBtn">Create Account</button>
+                    
+                    <div class="login-link">
+                        Already have an account? <a href="login.html">Sign in here</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Hotel Turnaround Services</h3>
+                <p>A Division of Collaborative Investment Ltd. We revive underperforming hotels and restore them to profitability.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../services.html">Services</a></li>
+                    <li><a href="../contact.html">Contact</a></li>
+                    <li><a href="../blog.html">Blog</a></li>
+                    <li><a href="../invest/faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Hotel Owners</h4>
+                <ul>
+                    <li><a href="../hotel-management/apply.html">Apply for Management</a></li>
+                    <li><a href="../workforce/index.html">Hire Staff</a></li>
+                    <li><a href="../for-sale/index.html">Sell Your Hotel</a></li>
+                    <li><a href="../find-hotels.html">Find Hotels</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Investors</h4>
+                <ul>
+                    <li><a href="../invest/index.html">Current Opportunities</a></li>
+                    <li><a href="../invest/prospectus.html">Prospectus</a></li>
+                    <li><a href="../for-sale/index.html">Buy A Hotel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Travelers</h4>
+                <ul>
+                    <li><a href="../find-hotels.html">Find Hotels</a></li>
+                    <li><a href="../find-hotels.html">Nearby Search</a></li>
+                    <li><a href="../certified-hotels.html">CIL Certified Hotels</a></li>
+                    <li><a href="../blog.html">Travel Guide</a></li>
+                </ul>
+                <h4 style="margin-top: 1rem;">Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> 0800 CIL HOTEL</li>
+                    <li><i class="fas fa-envelope"></i> hotels@cilholding.ng</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Hotel Turnaround Services — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="../legal/privacy.html">Privacy Policy</a> | <a href="../legal/terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '1.5rem';
+                navLinks.style.boxShadow = '0 10px 25px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+                navLinks.style.gap = '1rem';
+            }
+        });
+    }
+    
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+            navLinks.style.gap = '';
+        }
+    });
+    
+    // Role selection
+    let selectedRole = '';
+    
+    function selectRole(role) {
+        selectedRole = role;
+        document.getElementById('userRole').value = role;
+        
+        // Update UI for role cards
+        document.querySelectorAll('.role-card').forEach(card => {
+            card.classList.remove('selected');
+            if (card.dataset.role === role) {
+                card.classList.add('selected');
+            }
+        });
+        
+        // Show/hide conditional fields
+        document.getElementById('hotelOwnerFields').classList.remove('show');
+        document.getElementById('investorFields').classList.remove('show');
+        document.getElementById('guestFields').classList.remove('show');
+        
+        if (role === 'hotel-owner') {
+            document.getElementById('hotelOwnerFields').classList.add('show');
+        } else if (role === 'investor') {
+            document.getElementById('investorFields').classList.add('show');
+        } else if (role === 'guest') {
+            document.getElementById('guestFields').classList.add('show');
+        }
+    }
+    
+    // Toggle password visibility
+    function togglePassword(fieldId) {
+        const input = document.getElementById(fieldId);
+        const icon = input.parentElement.querySelector('.toggle-password i');
+        
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        }
+    }
+    
+    // Handle registration
+    function handleRegister(event) {
+        event.preventDefault();
+        
+        // Validate role selection
+        if (!selectedRole) {
+            alert('Please select whether you are a Hotel Owner, Investor, or Guest.');
+            return;
+        }
+        
+        // Get common fields
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+        const email = document.getElementById('email').value;
+        const phone = document.getElementById('phone').value;
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        
+        // Validate required fields
+        if (!firstName || !lastName || !email || !phone || !password || !confirmPassword) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+        
+        // Validate password match
+        if (password !== confirmPassword) {
+            alert('Passwords do not match.');
+            return;
+        }
+        
+        // Validate password strength (basic)
+        if (password.length < 6) {
+            alert('Password must be at least 6 characters long.');
+            return;
+        }
+        
+        // Validate terms
+        if (!document.getElementById('agreeTerms').checked) {
+            alert('Please agree to the Terms of Service and Privacy Policy.');
+            return;
+        }
+        
+        // Build user data based on role
+        let userData = {
+            role: selectedRole,
+            firstName: firstName,
+            lastName: lastName,
+            email: email,
+            phone: phone,
+            registeredAt: new Date().toISOString()
+        };
+        
+        // Add role-specific data
+        if (selectedRole === 'hotel-owner') {
+            userData.hotelName = document.getElementById('hotelName').value;
+            userData.roomCount = document.getElementById('roomCount').value;
+            userData.hotelLocation = document.getElementById('hotelLocation').value;
+            userData.occupancyRate = document.getElementById('occupancyRate').value;
+            userData.ownerInterest = document.getElementById('ownerInterest').value;
+            
+            // Determine redirect based on interest
+            let redirectPage = 'dashboard/hotel-owner-dashboard.html';
+            if (userData.ownerInterest === 'sell') {
+                redirectPage = '../for-sale/index.html';
+            } else if (userData.ownerInterest === 'management') {
+                redirectPage = '../hotel-management/apply.html';
+            }
+            
+            showSuccessMessage('hotel-owner', userData, redirectPage);
+            
+        } else if (selectedRole === 'investor') {
+            userData.investmentRange = document.getElementById('investmentRange').value;
+            userData.investmentInterest = document.getElementById('investmentInterest').value;
+            userData.investorSource = document.getElementById('investorSource').value;
+            
+            showSuccessMessage('investor', userData, '../invest/index.html');
+            
+        } else if (selectedRole === 'guest') {
+            userData.preferredLocation = document.getElementById('preferredLocation').value;
+            userData.roomPreference = document.getElementById('roomPreference').value;
+            userData.subscribeOffers = document.getElementById('subscribeOffers').checked;
+            
+            showSuccessMessage('guest', userData, '../find-hotels.html');
+        }
+    }
+    
+    function showSuccessMessage(role, userData, redirectUrl) {
+        let roleDisplay = '';
+        let additionalInfo = '';
+        
+        if (role === 'hotel-owner') {
+            roleDisplay = 'Hotel Owner';
+            additionalInfo = `\n\nHotel: ${userData.hotelName || 'Not provided'}\nLocation: ${userData.hotelLocation || 'Not provided'}\nInterest: ${userData.ownerInterest === 'management' ? 'Hotel Management' : userData.ownerInterest === 'sell' ? 'Selling Hotel' : 'Both'}`;
+        } else if (role === 'investor') {
+            roleDisplay = 'Investor';
+            additionalInfo = `\n\nInvestment Range: ${userData.investmentRange}\nInterest: ${userData.investmentInterest === 'turnaround' ? 'Hotel Turnaround Projects' : userData.investmentInterest === 'new' ? 'New Developments' : 'Both'}`;
+        } else {
+            roleDisplay = 'Guest';
+            additionalInfo = `\n\nPreferred Location: ${userData.preferredLocation}\nRoom Preference: ${userData.roomPreference}`;
+        }
+        
+        alert(`✅ Registration Successful!\n\nWelcome ${userData.firstName} ${userData.lastName}!\n\nAccount Type: ${roleDisplay}\nEmail: ${userData.email}\nPhone: ${userData.phone}${additionalInfo}\n\nYour account has been created. You will be redirected to your dashboard shortly.\n\nThank you for joining the CIL Hotel community!`);
+        
+        // In production, this would submit to server and then redirect
+        // window.location.href = redirectUrl;
+        
+        // For demo, just redirect after alert
+        setTimeout(() => {
+            window.location.href = redirectUrl;
+        }, 1000);
+    }
+    
+    // Set default selected role on page load (optional)
+    // selectRole('guest');
+</script>
+</body>
+</html>

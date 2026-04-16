@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & News – CIL Hotel Turnaround Services</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.5rem;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #7C2D2D;
+            display: block;
+            letter-spacing: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+        
+        .nav-links > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover,
+        .nav-links > a.active {
+            color: #7C2D2D;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #7C2D2D;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #7C2D2D;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #6B2626 0%, #8A4133 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 45, 45, 0.2);
+        }
+        
+        .btn-outline {
+            border: 2px solid #7C2D2D;
+            color: #7C2D2D;
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: #7C2D2D;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7C2D2D;
+        }
+        
+        /* Blog Hero */
+        .blog-hero {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .blog-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* Blog Layout */
+        .blog-wrapper {
+            display: flex;
+            gap: 3rem;
+            padding: 4rem 0;
+            background: #f8fafc;
+        }
+        
+        .blog-main {
+            flex: 3;
+        }
+        
+        .blog-sidebar {
+            flex: 1;
+        }
+        
+        /* Featured Post */
+        .featured-post {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .featured-post:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(124, 45, 45, 0.1);
+        }
+        
+        .featured-image {
+            height: 400px;
+            background: #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .featured-tag {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: #D4AF37;
+            color: #1e293b;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .featured-content {
+            padding: 2rem;
+        }
+        
+        .post-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .post-meta span i {
+            margin-right: 0.3rem;
+            color: #7C2D2D;
+        }
+        
+        .post-title {
+            font-size: 1.8rem;
+            color: #7C2D2D;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+        
+        .post-excerpt {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .read-more {
+            color: #7C2D2D;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .read-more:hover {
+            color: #D4AF37;
+            gap: 0.75rem;
+        }
+        
+        /* Posts Grid */
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .post-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(124, 45, 45, 0.1);
+        }
+        
+        .post-card-image {
+            height: 200px;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+        
+        .post-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .post-card-content {
+            padding: 1.5rem;
+        }
+        
+        .post-card-title {
+            font-size: 1.2rem;
+            color: #7C2D2D;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .post-card-excerpt {
+            color: #64748b;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+        }
+        
+        /* Sidebar Widgets */
+        .sidebar-widget {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .widget-title {
+            font-size: 1.2rem;
+            color: #7C2D2D;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #D4AF37;
+            display: inline-block;
+        }
+        
+        /* Search Widget */
+        .search-widget form {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .search-widget input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .search-widget button {
+            background: #7C2D2D;
+            color: white;
+            border: none;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        
+        /* Categories Widget */
+        .categories-list {
+            list-style: none;
+        }
+        
+        .categories-list li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .categories-list a {
+            display: flex;
+            justify-content: space-between;
+            color: #475569;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .categories-list a:hover {
+            color: #7C2D2D;
+        }
+        
+        .category-count {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        
+        /* Recent Posts Widget */
+        .recent-post-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .recent-post-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .recent-post-image {
+            width: 70px;
+            height: 70px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .recent-post-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .recent-post-content h4 {
+            font-size: 0.9rem;
+            color: #7C2D2D;
+            margin-bottom: 0.25rem;
+            line-height: 1.4;
+        }
+        
+        .recent-post-content p {
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+        
+        /* Newsletter Widget */
+        .newsletter-widget p {
+            color: #64748b;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .newsletter-widget input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .newsletter-widget button {
+            width: 100%;
+            background: #7C2D2D;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* Tag Cloud */
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tag {
+            background: #f1f5f9;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            color: #475569;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .tag:hover {
+            background: #7C2D2D;
+            color: white;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+        
+        .page-item {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .page-item:hover {
+            border-color: #7C2D2D;
+            color: #7C2D2D;
+        }
+        
+        .page-item.active {
+            background: #7C2D2D;
+            color: white;
+            border-color: #7C2D2D;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0b1f3a;
+            color: #94a3b8;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #D4AF37;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #D4AF37;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e3a5f;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .blog-wrapper {
+                flex-direction: column;
+            }
+            
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .blog-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .featured-image {
+                height: 250px;
+            }
+            
+            .post-title {
+                font-size: 1.4rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="public/Images/logo.jpg" alt="CIL Hotel Turnaround Services" class="logo-img">
+                    <div>
+                        <span class="logo-text">CIL Hotel</span>
+                        <span class="logo-sub">Turnaround Services</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                
+                <!-- Hotels Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Hotels <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="hotel-management/apply.html">Apply For Management</a>
+                        <a href="for-sale/index.html">Sell Your Hotel</a>
+                        <a href="find-hotels.html">Find Nearby Hotels</a>
+                    </div>
+                </div>
+                
+                <!-- Invest Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Invest <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="invest/index.html">Opportunities</a>
+                        <a href="invest/prospectus.html">Prospectus</a>
+                        <a href="invest/faq.html">FAQ</a>
+                    </div>
+                </div>
+                
+                <a href="workforce/index.html">Workforce</a>
+                <a href="blog.html" class="active">Blog</a>
+                <a href="contact.html">Contact</a>
+                
+                <!-- Portal Dropdown -->
+                <div class="dropdown">
+                    <a href="#"><i class="fas fa-user-circle"></i> Portal <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="portal/register.html"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="portal/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- BLOG HERO -->
+<section class="blog-hero">
+    <div class="container">
+        <h1>News & Insights</h1>
+        <p>Expert insights, success stories, and industry updates from the hotel turnaround experts.</p>
+    </div>
+</section>
+
+<!-- BLOG CONTENT -->
+<div class="container">
+    <div class="blog-wrapper">
+        <!-- Main Content -->
+        <main class="blog-main">
+            <!-- Featured Post -->
+            <article class="featured-post">
+                <div class="featured-image">
+                    <img src="public/Images/featured-article.jpg" alt="Featured Article" onerror="this.src='https://via.placeholder.com/800x400?text=CIL+Hotel+Portfolio+Expansion'">
+                    <span class="featured-tag">Featured</span>
+                </div>
+                <div class="featured-content">
+                    <div class="post-meta">
+                        <span><i class="fas fa-calendar-alt"></i> March 20, 2026</span>
+                        <span><i class="fas fa-user"></i> CIL Team</span>
+                        <span><i class="fas fa-tag"></i> Portfolio Update</span>
+                        <span><i class="fas fa-clock"></i> 5 min read</span>
+                    </div>
+                    <h2 class="post-title">CIL Announces Major Portfolio Expansion: 5 New Hotels Added in Q1 2026</h2>
+                    <p class="post-excerpt">We're thrilled to announce the acquisition of five new hotel properties across Lagos, Abuja, and Port Harcourt. These strategic additions bring our total managed portfolio to 20 hotels, with combined revenue projected to exceed ₦3.5 billion in 2026. Learn about our expansion strategy and what it means for investors and hotel owners.</p>
+                    <a href="#" class="read-more" onclick="openArticle('CIL Portfolio Expansion 2026')">Read Full Story <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </article>
+            
+            <!-- Recent Posts Grid -->
+            <h2 style="color: #7C2D2D; margin-bottom: 1.5rem;">Latest Articles</h2>
+            <div class="posts-grid">
+                <!-- Post 1: Hotels For Sale -->
+                <article class="post-card">
+                    <div class="post-card-image">
+                        <img src="public/Images/hotels-for-sale.jpg" alt="Hotels For Sale" onerror="this.src='https://via.placeholder.com/400x200?text=Hotels+For+Sale'">
+                    </div>
+                    <div class="post-card-content">
+                        <div class="post-meta">
+                            <span><i class="fas fa-calendar-alt"></i> March 18, 2026</span>
+                            <span><i class="fas fa-tag"></i> For Sale</span>
+                        </div>
+                        <h3 class="post-card-title">Prime Hotel Opportunities: 6 Properties Now Available for Acquisition</h3>
+                        <p class="post-card-excerpt">CIL is pleased to present a curated selection of 6 hotel properties currently available for sale. From boutique hotels in Lagos to beachfront resorts in Lekki, these opportunities offer immediate value for discerning investors. Full financials and due diligence packages available.</p>
+                        <a href="#" class="read-more" onclick="openArticle('Hotels For Sale Opportunities')">View Listings <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <!-- Post 2: New Constructed Hotels for Bookings -->
+                <article class="post-card">
+                    <div class="post-card-image">
+                        <img src="public/Images/new-hotels-booking.jpg" alt="New Hotels for Bookings" onerror="this.src='https://via.placeholder.com/400x200?text=New+Hotels+Open'">
+                    </div>
+                    <div class="post-card-content">
+                        <div class="post-meta">
+                            <span><i class="fas fa-calendar-alt"></i> March 15, 2026</span>
+                            <span><i class="fas fa-tag"></i> New Openings</span>
+                        </div>
+                        <h3 class="post-card-title">Now Open: Two Newly Constructed Hotels Ready for Bookings</h3>
+                        <p class="post-card-excerpt">CIL proudly announces the grand opening of The Zenith Hotel, Abuja and Harbor Lights Resort, Lagos. These state-of-the-art properties feature modern amenities, premium accommodations, and exceptional service. Early booking discounts available for a limited time.</p>
+                        <a href="#" class="read-more" onclick="openArticle('New Hotels Open for Bookings')">Book Now <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <!-- Post 3: Partnership Announcement -->
+                <article class="post-card">
+                    <div class="post-card-image">
+                        <img src="public/Images/partnership.jpg" alt="Strategic Partnership" onerror="this.src='https://via.placeholder.com/400x200?text=Strategic+Partnership'">
+                    </div>
+                    <div class="post-card-content">
+                        <div class="post-meta">
+                            <span><i class="fas fa-calendar-alt"></i> March 12, 2026</span>
+                            <span><i class="fas fa-tag"></i> Partnership</span>
+                        </div>
+                        <h3 class="post-card-title">CIL Forms Strategic Partnership with Global Hospitality Group</h3>
+                        <p class="post-card-excerpt">We're excited to announce a new partnership with Horizon International Hotels, bringing world-class management expertise and global booking channels to our portfolio. This collaboration will enhance guest experiences and drive higher occupancy across all CIL-managed properties.</p>
+                        <a href="#" class="read-more" onclick="openArticle('Strategic Partnership Announcement')">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <!-- Post 4: New Management Contracts -->
+                <article class="post-card">
+                    <div class="post-card-image">
+                        <img src="public/Images/management-contracts-news.jpg" alt="New Contracts" onerror="this.src='https://via.placeholder.com/400x200?text=New+Management+Contracts'">
+                    </div>
+                    <div class="post-card-content">
+                        <div class="post-meta">
+                            <span><i class="fas fa-calendar-alt"></i> March 8, 2026</span>
+                            <span><i class="fas fa-tag"></i> Contracts</span>
+                        </div>
+                        <h3 class="post-card-title">CIL Secures 3 New Management Contracts in Q1 2026</h3>
+                        <p class="post-card-excerpt">We're pleased to announce that three additional hotel owners have entrusted their properties to CIL's management. These new contracts span Lagos, Ibadan, and Enugu, expanding our operational footprint and reinforcing our position as Nigeria's premier hotel turnaround partner.</p>
+                        <a href="#" class="read-more" onclick="openArticle('New Management Contracts')">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <!-- Post 5: Investment Opportunity Update -->
+                <article class="post-card">
+                    <div class="post-card-image">
+                        <img src="public/Images/investment-update.jpg" alt="Investment Update" onerror="this.src='https://via.placeholder.com/400x200?text=Investment+Opportunity'">
+                    </div>
+                    <div class="post-card-content">
+                        <div class="post-meta">
+                            <span><i class="fas fa-calendar-alt"></i> March 5, 2026</span>
+                            <span><i class="fas fa-tag"></i> Investment</span>
+                        </div>
+                        <h3 class="post-card-title">Investment Round: ₦500M Fund Now Open for Hotel Turnaround Projects</h3>
+                        <p class="post-card-excerpt">CIL's latest investment vehicle is now accepting commitments from accredited investors. The fund will target the acquisition and turnaround of 8-10 underperforming hotels across Nigeria. Minimum investment ₦5M. Projected returns 20-25% annually. Limited slots available.</p>
+                        <a href="#" class="read-more" onclick="openArticle('Investment Fund Open')">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <!-- Post 6: Renovation Milestone -->
+                <article class="post-card">
+                    <div class="post-card-image">
+                        <img src="public/Images/renovation-milestone.jpg" alt="Renovation Completion" onerror="this.src='https://via.placeholder.com/400x200?text=Renovation+Complete'">
+                    </div>
+                    <div class="post-card-content">
+                        <div class="post-meta">
+                            <span><i class="fas fa-calendar-alt"></i> February 28, 2026</span>
+                            <span><i class="fas fa-tag"></i> Renovation</span>
+                        </div>
+                        <h3 class="post-card-title">Renovation Complete: The Victoria Hotel Reopens with 4.8-Star Rating</h3>
+                        <p class="post-card-excerpt">After a comprehensive 8-month renovation, The Victoria Hotel has reopened to rave reviews. Early guest feedback includes 4.8-star ratings across major booking platforms, with occupancy already exceeding 80% in the first month. See the stunning transformation.</p>
+                        <a href="#" class="read-more" onclick="openArticle('Victoria Hotel Renovation')">See Photos <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <div class="page-item"><i class="fas fa-chevron-left"></i></div>
+                <div class="page-item active">1</div>
+                <div class="page-item">2</div>
+                <div class="page-item">3</div>
+                <div class="page-item"><i class="fas fa-chevron-right"></i></div>
+            </div>
+        </main>
+        
+        <!-- Sidebar -->
+        <aside class="blog-sidebar">
+            <!-- Search Widget -->
+            <div class="sidebar-widget search-widget">
+                <h3 class="widget-title">Search</h3>
+                <form onsubmit="searchBlog(event)">
+                    <input type="text" id="searchInput" placeholder="Search articles...">
+                    <button type="submit"><i class="fas fa-search"></i></button>
+                </form>
+            </div>
+            
+            <!-- Categories Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Categories</h3>
+                <ul class="categories-list">
+                    <li><a href="#" onclick="filterByCategory('all')">All Categories <span class="category-count">(12)</span></a></li>
+                    <li><a href="#" onclick="filterByCategory('for-sale')">Hotels For Sale <span class="category-count">(2)</span></a></li>
+                    <li><a href="#" onclick="filterByCategory('new-openings')">New Openings <span class="category-count">(2)</span></a></li>
+                    <li><a href="#" onclick="filterByCategory('partnerships')">Partnerships <span class="category-count">(1)</span></a></li>
+                    <li><a href="#" onclick="filterByCategory('contracts')">Contracts <span class="category-count">(2)</span></a></li>
+                    <li><a href="#" onclick="filterByCategory('investment')">Investment <span class="category-count">(2)</span></a></li>
+                    <li><a href="#" onclick="filterByCategory('turnaround')">Turnaround Stories <span class="category-count">(3)</span></a></li>
+                </ul>
+            </div>
+            
+            <!-- Recent Posts Widget -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Recent Posts</h3>
+                
+                <div class="recent-post-item">
+                    <div class="recent-post-image">
+                        <img src="public/Images/thumb-portfolio.jpg" alt="Recent Post" onerror="this.src='https://via.placeholder.com/70x70?text=Thumb'">
+                    </div>
+                    <div class="recent-post-content">
+                        <h4>CIL Announces Major Portfolio Expansion</h4>
+                        <p>March 20, 2026</p>
+                    </div>
+                </div>
+                
+                <div class="recent-post-item">
+                    <div class="recent-post-image">
+                        <img src="public/Images/thumb-sale.jpg" alt="Recent Post" onerror="this.src='https://via.placeholder.com/70x70?text=Thumb'">
+                    </div>
+                    <div class="recent-post-content">
+                        <h4>Prime Hotel Opportunities: 6 Properties Now Available</h4>
+                        <p>March 18, 2026</p>
+                    </div>
+                </div>
+                
+                <div class="recent-post-item">
+                    <div class="recent-post-image">
+                        <img src="public/Images/thumb-new-hotels.jpg" alt="Recent Post" onerror="this.src='https://via.placeholder.com/70x70?text=Thumb'">
+                    </div>
+                    <div class="recent-post-content">
+                        <h4>Two Newly Constructed Hotels Ready for Bookings</h4>
+                        <p>March 15, 2026</p>
+                    </div>
+                </div>
+                
+                <div class="recent-post-item">
+                    <div class="recent-post-image">
+                        <img src="public/Images/thumb-partnership.jpg" alt="Recent Post" onerror="this.src='https://via.placeholder.com/70x70?text=Thumb'">
+                    </div>
+                    <div class="recent-post-content">
+                        <h4>CIL Forms Strategic Partnership with Global Group</h4>
+                        <p>March 12, 2026</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Newsletter Widget -->
+            <div class="sidebar-widget newsletter-widget">
+                <h3 class="widget-title">Newsletter</h3>
+                <p>Subscribe to get the latest hotel industry insights and turnaround success stories delivered to your inbox.</p>
+                <form id="newsletterForm" onsubmit="subscribeNewsletter(event)">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+            
+            <!-- Tag Cloud -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Popular Tags</h3>
+                <div class="tag-cloud">
+                    <a href="#" class="tag">Hotels For Sale</a>
+                    <a href="#" class="tag">New Openings</a>
+                    <a href="#" class="tag">Partnerships</a>
+                    <a href="#" class="tag">Management Contracts</a>
+                    <a href="#" class="tag">Investment</a>
+                    <a href="#" class="tag">Hotel Turnaround</a>
+                    <a href="#" class="tag">Renovation</a>
+                    <a href="#" class="tag">Bookings</a>
+                    <a href="#" class="tag">Portfolio Update</a>
+                </div>
+            </div>
+            
+            <!-- Upcoming Events -->
+            <div class="sidebar-widget">
+                <h3 class="widget-title">Upcoming Events</h3>
+                <div style="margin-bottom: 1rem;">
+                    <p style="color: #7C2D2D; font-weight: 600;">Hotel Investment Forum 2026</p>
+                    <p style="font-size: 0.85rem;">April 25, 2026 • Lagos</p>
+                    <p style="font-size: 0.8rem; color: #64748b;">Join CIL at the premier hospitality investment conference. New hotel projects and partnership opportunities will be unveiled.</p>
+                </div>
+                <div>
+                    <p style="color: #7C2D2D; font-weight: 600;">Investor Webinar: New Opportunities</p>
+                    <p style="font-size: 0.85rem;">May 10, 2026 • Virtual</p>
+                    <p style="font-size: 0.8rem; color: #64748b;">Exclusive preview of upcoming hotel acquisition opportunities for accredited investors.</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<!-- CTA SECTION -->
+<section class="blog-hero" style="padding: 3rem 0;">
+    <div class="container" style="text-align: center;">
+        <h2>Ready to Transform Your Hotel?</h2>
+        <p>Let's discuss how CIL can help you achieve your hospitality goals.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
+            <a href="hotel-management/apply.html" class="btn btn-outline" style="border-color: white; color: white;">Apply for Management</a>
+            <a href="invest/index.html" class="btn btn-primary" style="background: #D4AF37; color: #1e293b;">Invest With Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Hotel Turnaround Services</h3>
+                <p>A Division of Collaborative Investment Ltd. We revive underperforming hotels and restore them to profitability.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="invest/faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Hotel Owners</h4>
+                <ul>
+                    <li><a href="hotel-management/apply.html">Apply for Management</a></li>
+                    <li><a href="workforce/index.html">Hire Staff</a></li>
+                    <li><a href="for-sale/index.html">Sell Your Hotel</a></li>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Investors</h4>
+                <ul>
+                    <li><a href="invest/index.html">Current Opportunities</a></li>
+                    <li><a href="invest/prospectus.html">Prospectus</a></li>
+                    <li><a href="for-sale/index.html">Buy A Hotel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Travelers</h4>
+                <ul>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                    <li><a href="find-hotels.html">Nearby Search</a></li>
+                    <li><a href="certified-hotels.html">CIL Certified Hotels</a></li>
+                    <li><a href="blog.html">Travel Guide</a></li>
+                </ul>
+                <h4 style="margin-top: 1rem;">Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> 0800 CIL HOTEL</li>
+                    <li><i class="fas fa-envelope"></i> hotels@cilholding.ng</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Hotel Turnaround Services — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="legal/privacy.html">Privacy Policy</a> | <a href="legal/terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    // Close mobile menu on window resize
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+    
+    function openArticle(title) {
+        alert(`📖 Opening article: "${title}"\n\nIn the full version, this would open the complete article page with detailed content including property listings, booking information, partnership details, and contract terms.`);
+    }
+    
+    function searchBlog(event) {
+        event.preventDefault();
+        const searchTerm = document.getElementById('searchInput').value;
+        if (searchTerm.trim()) {
+            alert(`🔍 Searching for: "${searchTerm}"\n\nSearch results would appear here in the full version.`);
+        } else {
+            alert('Please enter a search term.');
+        }
+    }
+    
+    function filterByCategory(category) {
+        alert(`📂 Filtering by category: ${category}\n\nIn the full version, this would show only articles in this category.`);
+    }
+    
+    function subscribeNewsletter(event) {
+        event.preventDefault();
+        const email = event.target.querySelector('input[type="email"]').value;
+        if (email) {
+            alert(`✅ Subscribed!\n\nYou have been subscribed to the CIL Hotel newsletter with ${email}. You'll receive weekly updates on new hotel listings, investment opportunities, partnership announcements, and industry insights.`);
+            event.target.reset();
+        }
+    }
+</script>
+</body>
+</html>

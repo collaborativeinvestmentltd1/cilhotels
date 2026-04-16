@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorites – Guest Dashboard | CIL Hotel</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: #1e293b; line-height: 1.6; background: #f8fafc; }
+        
+        .dashboard-wrapper { display: flex; min-height: 100vh; }
+        
+        /* Sidebar */
+        .sidebar { width: 280px; background: white; border-right: 1px solid #e2e8f0; position: fixed; height: 100vh; overflow-y: auto; padding: 2rem 0; }
+        .sidebar-header { padding: 0 1.5rem 1.5rem; border-bottom: 1px solid #e2e8f0; margin-bottom: 1.5rem; }
+        .sidebar-header .logo { display: flex; align-items: center; gap: 0.75rem; }
+        .sidebar-header .logo-img { width: 40px; height: 40px; object-fit: contain; }
+        .sidebar-header .logo-text { font-size: 1.2rem; font-weight: 700; color: #7C2D2D; }
+        .user-info { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+        .user-avatar { width: 50px; height: 50px; background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; margin-bottom: 0.75rem; }
+        .user-name { font-weight: 700; color: #0f2b5e; margin-bottom: 0.25rem; }
+        .user-email { font-size: 0.75rem; color: #64748b; }
+        
+        .sidebar-menu { list-style: none; padding: 0 1rem; }
+        .sidebar-menu li { margin-bottom: 0.25rem; }
+        .sidebar-menu a { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; color: #475569; text-decoration: none; border-radius: 12px; transition: all 0.3s; }
+        .sidebar-menu a:hover, .sidebar-menu a.active { background: #fef3c7; color: #7C2D2D; }
+        .sidebar-menu a i { width: 20px; }
+        
+        /* Main Content */
+        .main-content { flex: 1; margin-left: 280px; padding: 2rem; }
+        .page-header { margin-bottom: 2rem; }
+        .page-header h1 { font-size: 1.8rem; color: #0f2b5e; margin-bottom: 0.25rem; }
+        
+        /* Hotel Grid */
+        .hotels-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .hotel-card { background: white; border-radius: 20px; overflow: hidden; border: 1px solid #e2e8f0; transition: all 0.3s; position: relative; }
+        .hotel-card:hover { transform: translateY(-5px); box-shadow: 0 20px 30px rgba(124, 45, 45, 0.1); }
+        .hotel-image { height: 160px; background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%); display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 2.5rem; }
+        .favorite-btn { position: absolute; top: 10px; right: 10px; background: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.3s; }
+        .favorite-btn i { color: #7C2D2D; font-size: 1rem; }
+        .favorite-btn.active { background: #7C2D2D; }
+        .favorite-btn.active i { color: white; }
+        .hotel-info { padding: 1rem; }
+        .hotel-name { font-weight: 700; color: #7C2D2D; margin-bottom: 0.25rem; }
+        .hotel-location { font-size: 0.75rem; color: #64748b; margin-bottom: 0.5rem; }
+        .hotel-price { font-weight: 700; color: #1e293b; margin-bottom: 0.5rem; }
+        .hotel-rating { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+        .stars { color: #f59e0b; font-size: 0.7rem; }
+        .btn-book { width: 100%; background: #7C2D2D; color: white; border: none; padding: 0.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+        .btn-book:hover { background: #9B4B3C; }
+        .empty-state { text-align: center; padding: 3rem; background: white; border-radius: 20px; border: 1px solid #e2e8f0; }
+        .empty-state i { font-size: 3rem; color: #cbd5e1; margin-bottom: 1rem; }
+        
+        @media (max-width: 1024px) { .hotels-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .sidebar { display: none; } .main-content { margin-left: 0; } .hotels-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <img src="../public/Images/logo.jpg" alt="CIL Hotel" class="logo-img">
+                    <span class="logo-text">CIL Hotel</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    <div class="user-name" id="userName">Guest User</div>
+                    <div class="user-email" id="userEmail">guest@example.com</div>
+                </div>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="guest.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="guest-booking.html"><i class="fas fa-calendar-alt"></i> My Bookings</a></li>
+                <li><a href="guest-favourite.html" class="active"><i class="fas fa-heart"></i> Favorites</a></li>
+                <li><a href="guest-payments.html"><i class="fas fa-credit-card"></i> Payments</a></li>
+                <li><a href="guest-profile.html"><i class="fas fa-user-cog"></i> Profile</a></li>
+                <li><a href="../index.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+        
+        <main class="main-content">
+            <div class="page-header">
+                <h1>My Favorite Hotels</h1>
+                <p style="color: #64748b;">Hotels you've saved for future stays</p>
+            </div>
+            <div id="favoritesContainer"></div>
+        </main>
+    </div>
+    
+    <script>
+        let favorites = [
+            { id: 1, name: "The Victoria Hotel", location: "Victoria Island, Lagos", price: 65000, rating: 4.8, cilManaged: true },
+            { id: 2, name: "Lekki Beach Resort", location: "Lekki, Lagos", price: 95000, rating: 4.7, cilManaged: true },
+            { id: 3, name: "Ikeja Grand Hotel", location: "Ikeja, Lagos", price: 35000, rating: 4.3, cilManaged: true }
+        ];
+        
+        function getStars(rating) {
+            return '★'.repeat(Math.floor(rating)) + '☆'.repeat(5 - Math.floor(rating));
+        }
+        
+        function removeFavorite(id) {
+            if (confirm('Remove this hotel from your favorites?')) {
+                favorites = favorites.filter(h => h.id !== id);
+                displayFavorites();
+            }
+        }
+        
+        function bookHotel(name, price) {
+            alert(`📅 Booking: ${name}\n\nPrice: ₦${price.toLocaleString()}/night\n\nRedirecting to booking page...`);
+            window.location.href = '../find-hotels.html';
+        }
+        
+        function displayFavorites() {
+            const container = document.getElementById('favoritesContainer');
+            
+            if (favorites.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-heart"></i>
+                        <h3>No Favorites Yet</h3>
+                        <p style="color: #64748b; margin: 0.5rem 0 1rem;">Start adding hotels you love to your favorites list.</p>
+                        <a href="../find-hotels.html" class="btn-book" style="display: inline-block; width: auto; padding: 0.75rem 1.5rem;">Find Hotels</a>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = `
+                <div class="hotels-grid">
+                    ${favorites.map(hotel => `
+                        <div class="hotel-card">
+                            <div class="hotel-image"><i class="fas fa-hotel"></i></div>
+                            <div class="favorite-btn active" onclick="removeFavorite(${hotel.id})"><i class="fas fa-heart"></i></div>
+                            <div class="hotel-info">
+                                <div class="hotel-name">${hotel.name}</div>
+                                <div class="hotel-location"><i class="fas fa-map-marker-alt"></i> ${hotel.location}</div>
+                                <div class="hotel-price">₦${hotel.price.toLocaleString()} <span style="font-size:0.7rem;">/ night</span></div>
+                                <div class="hotel-rating"><div class="stars">${getStars(hotel.rating)}</div><span style="font-size:0.7rem;">(${hotel.rating})</span></div>
+                                <button class="btn-book" onclick="bookHotel('${hotel.name}', ${hotel.price})">Book Now</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+        
+        function loadUserData() {
+            const user = JSON.parse(localStorage.getItem('cil_user') || '{}');
+            if (user.firstName) {
+                document.getElementById('userName').textContent = `${user.firstName} ${user.lastName || ''}`;
+                document.getElementById('userEmail').textContent = user.email || 'guest@example.com';
+            }
+        }
+        
+        loadUserData();
+        displayFavorites();
+    </script>
+</body>
+</html>

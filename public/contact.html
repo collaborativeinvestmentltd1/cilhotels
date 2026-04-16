@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us – CIL Hotel Turnaround Services</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            line-height: 1.6;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo a {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            gap: 0.5rem;
+        }
+        
+        .logo-img {
+            height: 40px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-sub {
+            font-size: 0.7rem;
+            font-weight: 400;
+            color: #7C2D2D;
+            display: block;
+            letter-spacing: 0;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            align-items: center;
+        }
+        
+        .nav-links > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links > a:hover,
+        .nav-links > a.active {
+            color: #7C2D2D;
+        }
+        
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown > a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        
+        .dropdown > a i {
+            font-size: 0.8rem;
+            transition: transform 0.3s;
+        }
+        
+        .dropdown:hover > a i {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown:hover > a {
+            color: #7C2D2D;
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 100;
+            margin-top: 0.5rem;
+        }
+        
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .dropdown-menu a {
+            display: block;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            color: #475569;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-menu a:hover {
+            background: #fef3c7;
+            color: #7C2D2D;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #6B2626 0%, #8A4133 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(124, 45, 45, 0.2);
+        }
+        
+        .btn-outline {
+            border: 2px solid #7C2D2D;
+            color: #7C2D2D;
+            background: transparent;
+        }
+        
+        .btn-outline:hover {
+            background: #7C2D2D;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #7C2D2D;
+        }
+        
+        /* Contact Hero */
+        .contact-hero {
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        
+        .contact-hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.95;
+        }
+        
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin: 4rem 0;
+        }
+        
+        /* Contact Info Card */
+        .contact-info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .contact-info-card h2 {
+            font-size: 1.8rem;
+            color: #7C2D2D;
+            margin-bottom: 1.5rem;
+        }
+        
+        .info-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+        
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #7C2D2D 0%, #9B4B3C 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .info-content h4 {
+            font-size: 1.1rem;
+            color: #7C2D2D;
+            margin-bottom: 0.5rem;
+        }
+        
+        .info-content p {
+            color: #475569;
+            margin-bottom: 0.25rem;
+        }
+        
+        .info-content a {
+            color: #7C2D2D;
+            text-decoration: none;
+        }
+        
+        .info-content a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Business Hours */
+        .business-hours {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            color: #475569;
+        }
+        
+        .hours-day {
+            font-weight: 600;
+            color: #7C2D2D;
+        }
+        
+        /* Contact Form Card */
+        .contact-form-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+        
+        .contact-form-card h2 {
+            font-size: 1.8rem;
+            color: #7C2D2D;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #7C2D2D;
+            box-shadow: 0 0 0 3px rgba(124, 45, 45, 0.1);
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .form-note {
+            font-size: 0.8rem;
+            color: #64748b;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        
+        /* Map Section */
+        .map-section {
+            padding: 4rem 0;
+            background: #f8fafc;
+        }
+        
+        .map-container {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .map-placeholder {
+            background: #1e293b;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .map-placeholder i {
+            font-size: 3rem;
+            color: #D4AF37;
+        }
+        
+        .office-address {
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+        }
+        
+        .office-address h4 {
+            color: #7C2D2D;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Emergency Section */
+        .emergency-section {
+            padding: 4rem 0;
+        }
+        
+        .emergency-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+            padding: 2rem;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid #fed7aa;
+        }
+        
+        .emergency-card h3 {
+            color: #b45309;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .emergency-card p {
+            color: #92400e;
+            margin-bottom: 1.5rem;
+        }
+        
+        .emergency-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #b45309;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 4rem 0;
+            background: #f8fafc;
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .faq-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .faq-item h4 {
+            color: #7C2D2D;
+            margin-bottom: 0.75rem;
+        }
+        
+        .faq-item p {
+            color: #64748b;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #0b1f3a;
+            color: #94a3b8;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.5fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-about h3 {
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-about p {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #D4AF37;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: #D4AF37;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e3a5f;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .contact-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <a href="index.html">
+                    <img src="public/Images/logo.jpg" alt="CIL Hotel Turnaround Services" class="logo-img" onerror="this.src='https://via.placeholder.com/40x40?text=CIL'">
+                    <div>
+                        <span class="logo-text">CIL Hotel</span>
+                        <span class="logo-sub">Turnaround Services</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                
+                <!-- Hotels Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Hotels <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="hotel-management/apply.html">Apply For Management</a>
+                        <a href="for-sale/index.html">Sell Your Hotel</a>
+                    </div>
+                </div>
+                
+                <!-- Invest Dropdown -->
+                <div class="dropdown">
+                    <a href="#">Invest <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="invest/index.html">Opportunities</a>
+                        <a href="invest/prospectus.html">Prospectus</a>
+                        <a href="invest/faq.html">FAQ</a>
+                    </div>
+                </div>
+                
+                <a href="workforce/index.html">Workforce</a>
+                <a href="blog.html">Blog</a>
+                <a href="contact.html" class="active">Contact</a>
+                
+                <!-- Portal Dropdown (replaces Apply for Management button) -->
+                <div class="dropdown">
+                    <a href="#"><i class="fas fa-user-circle"></i> Portal <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-menu">
+                        <a href="portal/register.html"><i class="fas fa-user-plus"></i> Register</a>
+                        <a href="portal/login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- CONTACT HERO -->
+<section class="contact-hero">
+    <div class="container">
+        <h1>Get in Touch</h1>
+        <p>Have questions about our hotel turnaround services? Ready to transform your property? We're here to help.</p>
+    </div>
+</section>
+
+<!-- CONTACT GRID -->
+<div class="container">
+    <div class="contact-grid">
+        <!-- Contact Information -->
+        <div class="contact-info-card">
+            <h2>Contact Information</h2>
+            
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="info-content">
+                    <h4>Head Office</h4>
+                    <p>12, Adeola Odeku Street,</p>
+                    <p>Victoria Island,</p>
+                    <p>Lagos, Nigeria</p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-phone-alt"></i>
+                </div>
+                <div class="info-content">
+                    <h4>Phone Numbers</h4>
+                    <p><strong>General Inquiries:</strong> <a href="tel:0800CILHOTEL">0800 CIL HOTEL</a></p>
+                    <p><strong>Hotel Owners:</strong> <a href="tel:0800CILHOTEL">0800 CIL HOTEL</a></p>
+                    <p><strong>Investors:</strong> <a href="tel:0800CILHOTEL">0800 CIL HOTEL</a></p>
+                    <p><strong>Emergency (24/7):</strong> <a href="tel:0800CILHOTEL">0800 CIL HOTEL</a></p>
+                </div>
+            </div>
+            
+            <div class="info-item">
+                <div class="info-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="info-content">
+                    <h4>Email Addresses</h4>
+                    <p><strong>General Inquiries:</strong> <a href="mailto:info@cilhotels.ng">info@cilhotels.ng</a></p>
+                    <p><strong>Hotel Management:</strong> <a href="mailto:management@cilhotels.ng">management@cilhotels.ng</a></p>
+                    <p><strong>Investments:</strong> <a href="mailto:invest@cilhotels.ng">invest@cilhotels.ng</a></p>
+                    <p><strong>Workforce:</strong> <a href="mailto:workforce@cilhotels.ng">workforce@cilhotels.ng</a></p>
+                </div>
+            </div>
+            
+            <div class="business-hours">
+                <h4>Business Hours</h4>
+                <div class="hours-grid">
+                    <div class="hours-item">
+                        <span class="hours-day">Monday - Friday:</span>
+                        <span>8:00 AM - 6:00 PM</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day">Saturday:</span>
+                        <span>9:00 AM - 3:00 PM</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day">Sunday:</span>
+                        <span>Closed</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day">Public Holidays:</span>
+                        <span>Closed</span>
+                    </div>
+                </div>
+                <p style="color: #D4AF37; margin-top: 1rem; font-size: 0.85rem;">
+                    <i class="fas fa-exclamation-triangle"></i> Emergency support available 24/7 for hotels under management.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Contact Form -->
+        <div class="contact-form-card">
+            <h2>Send Us a Message</h2>
+            
+            <form id="contactForm" onsubmit="submitContactForm(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name *</label>
+                        <input type="text" class="form-control" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name *</label>
+                        <input type="text" class="form-control" id="lastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address *</label>
+                    <input type="email" class="form-control" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-control" id="phone">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">I am a... *</label>
+                    <select class="form-control" id="inquiryType" required>
+                        <option value="">Select one</option>
+                        <option value="hotel-owner">Hotel Owner</option>
+                        <option value="investor">Investor</option>
+                        <option value="guest">Guest / Visitor</option>
+                        <option value="partner">Potential Partner</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Subject *</label>
+                    <input type="text" class="form-control" id="subject" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Message *</label>
+                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                </div>
+                
+                <div class="form-check" style="margin-bottom: 1.5rem;">
+                    <input type="checkbox" id="newsletter" checked style="margin-right: 0.5rem;">
+                    <label for="newsletter">I'd like to receive updates and news from CIL Hotel Turnaround Services</label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                
+                <div class="form-note">
+                    <i class="fas fa-lock"></i> Your information is secure. We'll respond within 24 hours.
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- MAP SECTION -->
+<section class="map-section">
+    <div class="container">
+        <h2 style="text-align: center; color: #7C2D2D; margin-bottom: 2rem;">Visit Our Office</h2>
+        <p style="text-align: center; color: #64748b; margin-bottom: 2rem;">Schedule a visit or just stop by during business hours.</p>
+        
+        <div class="map-container">
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <p>Interactive Map Loading</p>
+                <p style="font-size: 0.9rem; opacity: 0.7;">12, Adeola Odeku Street, Victoria Island, Lagos</p>
+            </div>
+            <div class="office-address">
+                <h4>CIL Hotel Turnaround Services</h4>
+                <p>12, Adeola Odeku Street, Victoria Island, Lagos, Nigeria</p>
+                <p><i class="fas fa-parking" style="color: #D4AF37;"></i> Free parking available. Close to Victoria Island bus stop.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EMERGENCY SECTION -->
+<section class="emergency-section">
+    <div class="container">
+        <div class="emergency-card">
+            <h3><i class="fas fa-exclamation-triangle"></i> 24/7 Emergency Support</h3>
+            <p>For hotels under CIL management — immediate assistance for operational emergencies, security issues, or urgent maintenance.</p>
+            <div class="emergency-number">
+                <i class="fas fa-phone-alt"></i> 0800 CIL HOTEL
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">Press 1 for Emergencies | Press 2 for Technical Support | Press 3 for Management</p>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Frequently Asked Questions</h2>
+            <p>Find quick answers to common questions about our services.</p>
+        </div>
+        
+        <div class="faq-grid">
+            <div class="faq-item">
+                <h4>How do I apply for hotel management?</h4>
+                <p>Click "Apply for Management" in the navigation or use the form above. A CIL representative will contact you within 24 hours to discuss your property.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>What types of hotels do you work with?</h4>
+                <p>We work with boutique hotels, business hotels, lifestyle hotels, and serviced apartments — typically 10-50 rooms with potential for improvement.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>How long does the turnaround process take?</h4>
+                <p>Typically 6-12 months from acquisition to stabilized operations, depending on the scope of renovation and market conditions.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Can I invest in a hotel turnaround?</h4>
+                <p>Yes! We welcome accredited investors. Minimum investment is ₦5,000,000. Contact our investment team for current opportunities.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>How do I sell my hotel?</h4>
+                <p>Use the "Sell Your Hotel" option in the Hotels dropdown or contact us directly. We evaluate properties for acquisition or can list for qualified buyers.</p>
+            </div>
+            
+            <div class="faq-item">
+                <h4>Do you provide staff for hotels?</h4>
+                <p>Yes, through our Workforce division. We provide trained, verified staff for all hotel departments — from management to housekeeping.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="contact-hero" style="padding: 3rem 0;">
+    <div class="container" style="text-align: center;">
+        <h2>Ready to Transform Your Hotel?</h2>
+        <p>Let's discuss your property and how CIL can help achieve your goals.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1rem;">
+            <a href="hotel-management/apply.html" class="btn btn-outline" style="border-color: white; color: white;">Apply for Management</a>
+            <a href="invest/index.html" class="btn btn-primary" style="background: #D4AF37; color: #1e293b;">Invest With Us</a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h3>CIL Hotel Turnaround Services</h3>
+                <p>A Division of Collaborative Investment Ltd. We revive underperforming hotels and restore them to profitability.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="invest/faq.html">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Hotel Owners</h4>
+                <ul>
+                    <li><a href="hotel-management/apply.html">Apply for Management</a></li>
+                    <li><a href="workforce/index.html">Hire Staff</a></li>
+                    <li><a href="for-sale/index.html">Sell Your Hotel</a></li>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h4>For Investors</h4>
+                <ul>
+                    <li><a href="invest/index.html">Current Opportunities</a></li>
+                    <li><a href="invest/prospectus.html">Prospectus</a></li>
+                    <li><a href="for-sale/index.html">Buy A Hotel</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>For Travelers</h4>
+                <ul>
+                    <li><a href="find-hotels.html">Find Hotels</a></li>
+                    <li><a href="find-hotels.html">Nearby Search</a></li>
+                    <li><a href="certified-hotels.html">CIL Certified Hotels</a></li>
+                    <li><a href="blog.html">Travel Guide</a></li>
+                </ul>
+                <h4 style="margin-top: 1rem;">Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-phone-alt"></i> 0800 CIL HOTEL</li>
+                    <li><i class="fas fa-envelope"></i> hotels@cilholding.ng</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 CIL Hotel Turnaround Services — A Division of Collaborative Investment Ltd. All rights reserved. | <a href="legal/privacy.html">Privacy Policy</a> | <a href="legal/terms.html">Terms of Use</a></p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.querySelector('.nav-links');
+    
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '80px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.backgroundColor = 'white';
+                navLinks.style.padding = '2rem';
+                navLinks.style.boxShadow = '0 10px 20px rgba(0,0,0,0.1)';
+                navLinks.style.zIndex = '1000';
+            }
+        });
+    }
+    
+    // Close mobile menu on window resize
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navLinks.style.display = '';
+            navLinks.style.flexDirection = '';
+            navLinks.style.position = '';
+            navLinks.style.padding = '';
+            navLinks.style.backgroundColor = '';
+            navLinks.style.boxShadow = '';
+        }
+    });
+    
+    // Contact form submission
+    function submitContactForm(event) {
+        event.preventDefault();
+        
+        const firstName = document.getElementById('firstName').value;
+        const lastName = document.getElementById('lastName').value;
+        const email = document.getElementById('email').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+        
+        if (!firstName || !lastName || !email || !subject || !message) {
+            alert('Please fill in all required fields.');
+            return;
+        }
+        
+        alert(`✅ Message sent successfully!\n\nThank you ${firstName} ${lastName} for reaching out to CIL Hotel Turnaround Services.\n\nWe have received your message regarding "${subject}" and will respond within 24 hours.\n\nReference: CIL-HOTEL-${Date.now().toString().slice(-6)}`);
+        
+        // Reset form
+        document.getElementById('contactForm').reset();
+    }
+    
+    // Email validation helper
+    function validateEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+</script>
+</body>
+</html>
